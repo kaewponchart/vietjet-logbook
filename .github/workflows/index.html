@@ -770,6 +770,7 @@ table.lg td input:focus,table.lg td select:focus{outline:none;box-shadow:0 0 0 2
       <button class="btn bb" onclick="calcSum()" style="padding:5px 12px">🔄 คำนวณใหม่</button>
       <button class="btn" style="background:#1a6b2e;color:#fff;padding:5px 12px" onclick="saveAll()">💾 บันทึก</button>
       <button class="btn adm-only" style="background:#2c5f2e;color:#fff;padding:5px 12px" onclick="exportPDF('all')">📄 Export PDF</button>
+      <button class="btn adm-only" style="background:#fff;color:#2c5f2e;border:1px solid #2c5f2e;padding:5px 12px" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
     </div>
   </div>
 
@@ -1012,6 +1013,7 @@ table.lg td input:focus,table.lg td select:focus{outline:none;box-shadow:0 0 0 2
     <button class="btn" style="background:#eef2fa;color:#1a3a6b;border:1px solid #c9d6ea" onclick="setAllYears(false)" title="ยุบปีก่อนหน้า เหลือแค่ปีปัจจุบัน">▸ ยุบปีเก่า</button>
     <button class="btn" style="background:#fff0f0;color:#c00000;border:1px solid #fbbcbc" onclick="toggleFilter()">🔍 Filter</button>
     <button class="btn adm-only" style="background:#2c5f2e;color:#fff" onclick="exportPDF('all')">📄 Export PDF</button>
+    <button class="btn adm-only" style="background:#fff;color:#2c5f2e;border:1px solid #2c5f2e" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
     <button class="btn bb" onclick="saveAll()">💾 บันทึก</button>
     <button class="btn bp" onclick="exportData()" title="Export ข้อมูลเป็น JSON (สำรองข้อมูล)">📦 Export JSON</button>
     <button class="btn bt adm-only" onclick="document.getElementById('ifile').click()" title="Import ข้อมูลจาก JSON (เฉพาะแอดมิน)">📂 Import JSON</button>
@@ -1027,7 +1029,7 @@ table.lg td input:focus,table.lg td select:focus{outline:none;box-shadow:0 0 0 2
       <button class="btn" style="background:#eee;color:#555;padding:3px 10px;font-size:11px;margin-left:auto" onclick="clearFilters()">✕ Clear All</button>
     </div>
     <div class="filter-grid">
-      <div><label>UTC Date</label><input id="f_date" placeholder="e.g. JAN-25" oninput="applyFilters()"></div>
+      <div><label>Completed Date</label><input id="f_date" placeholder="e.g. JAN-25" oninput="applyFilters()"></div>
       <div><label>Aircraft Type</label><input id="f_actype" placeholder="e.g. AIRBUS" oninput="applyFilters()"></div>
       <div><label>Aircraft Reg. / P/N</label><input id="f_reg" placeholder="e.g. HS-VKA" oninput="applyFilters()"></div>
       <div><label>Work Ref.</label><input id="f_workref" placeholder="WO No." oninput="applyFilters()"></div>
@@ -1049,7 +1051,7 @@ table.lg td input:focus,table.lg td select:focus{outline:none;box-shadow:0 0 0 2
     </colgroup>
     <thead>
       <tr>
-        <th rowspan="2" class="th-sort" onclick="sortByDate('lb')" title="คลิกเพื่อเรียงตามวันที่">UTC Date<br>(DD-MMM-YY) <span class="sort-ind" id="sort-ind-lb">⇅</span></th>
+        <th rowspan="2" class="th-sort" onclick="sortByDate('lb')" title="วันที่ทำงานเสร็จ (UTC) — คลิกเพื่อเรียงตามวันที่">Completed Date<br>(UTC · DD-MMM-YY) <span class="sort-ind" id="sort-ind-lb">⇅</span></th>
         <th rowspan="2">Aircraft Type &amp; Engine<br>or Other Rating</th>
         <th rowspan="2">Aircraft Reg.<br>or Component P/N</th>
         <th rowspan="2">Work Ref.<br>(WO/Tech Log)</th>
@@ -1418,7 +1420,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '4.10.3';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '4.10.5';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -2654,10 +2656,12 @@ function _printSwapOff(x){
 
 // ── เฉพาะตอนพิมพ์: ซ่อนแถวที่อยู่นอกช่วงเวลาที่เลือก + เรียงวันเก่าไปใหม่ ──
 // (แก้เฉพาะ DOM ชั่วคราว แล้วคืนสภาพเดิมทั้งหมดหลังพิมพ์เสร็จ ข้อมูลจริงไม่ถูกแตะ)
-function _printRowsOn(){
+function _printRowsOn(allTime){
   const tb=document.getElementById('lb');
   if(!tb)return null;
-  const p=getPeriod(),fr=p.from.getTime(),to=p.to.getTime();
+  const p=getPeriod();
+  // allTime = แอดมินสั่งพิมพ์ทั้งหมด: ไม่ตัดช่วงเวลา (ซ่อนเฉพาะแถวที่ไม่มีวันที่) — ไม่กระทบการคำนวณ compliance
+  const fr=allTime?-Infinity:p.from.getTime(),to=allTime?Infinity:p.to.getTime();
   const orig=Array.from(tb.children);
   const keyOf=tr=>{const i=tr.querySelector('input.di');const d=i?pDate(i.value):null;return d?d.getTime():NaN;};
   const hidden=[];
@@ -2667,15 +2671,29 @@ function _printRowsOn(){
   });
   const vis=orig.filter(tr=>hidden.indexOf(tr)<0).sort((a,b)=>keyOf(a)-keyOf(b));
   vis.forEach(tr=>tb.appendChild(tr));                                   // เรียงใหม่: เก่าสุดอยู่บน
-  return {tb,orig,hidden};
+  let note=null;
+  if(allTime){
+    // หมายเหตุบนหน้า Logbook ที่พิมพ์ กันสับสนกับตัวเลข Summary (24 เดือน)
+    const ks=vis.map(keyOf);
+    const first=ks.length?fmtD(new Date(ks[0])):'-',last=ks.length?fmtD(new Date(ks[ks.length-1])):'-';
+    note=document.createElement('div');
+    note.className='print-alltime-note';
+    note.style.cssText='margin:0 0 6px;padding:5px 9px;border:1px solid #2c5f2e;border-radius:5px;font-size:10.5px;color:#1f3f20;background:#f2f8f2';
+    note.innerHTML='<b>📚 Logbook ฉบับเต็ม (All entries)</b> — '+vis.length+' รายการ ตั้งแต่ '+first+' ถึง '+last
+      +'<br><span style="color:#555">หมายเหตุ: ผล Summary / Compliance คำนวณตามช่วงประเมิน '+fmtD(p.from)+' — '+fmtD(p.to)+' เท่านั้น รายการที่เก่ากว่านั้นแสดงเพื่อเป็นประวัติ</span>';
+    const tbl=tb.closest('table'),host=tbl&&(tbl.closest('.tbl-scroll')||tbl);
+    if(host&&host.parentNode)host.parentNode.insertBefore(note,host);
+  }
+  return {tb,orig,hidden,note};
 }
 function _printRowsOff(x){
   if(!x)return;
+  if(x.note)x.note.remove();
   x.hidden.forEach(tr=>{tr.style.display='';if(!tr.getAttribute('style'))tr.removeAttribute('style');});
   x.orig.forEach(tr=>x.tb.appendChild(tr));                              // คืนลำดับเดิมทุกแถว
 }
 
-function exportPDF(tabId){
+function exportPDF(tabId,allTime){
   if(!isAdmin()){
     alert('การ Export PDF สงวนไว้สำหรับแอดมิน (SSQA) เท่านั้น\n\n'
       +'เนื่องจากเอกสารที่ยังไม่ผ่านการตรวจสอบคุณภาพข้อมูลอาจถูกนำไปใช้อ้างอิงผิดพลาด\n'
@@ -2701,10 +2719,10 @@ function exportPDF(tabId){
     });
 
     const _sw=_printSwapOn();
-    const _pr=_printRowsOn();
+    const _pr=_printRowsOn(!!allTime);
     const _origTitle=document.title;
     const _staffId=(D.profile&&D.profile.staffid)?D.profile.staffid.trim():'';
-    document.title=_staffId?(_staffId+' - Experience Logbook'):'Experience Logbook';
+    document.title=(_staffId?(_staffId+' - Experience Logbook'):'Experience Logbook')+(allTime?' (All entries)':'');
     window.print();
     document.title=_origTitle;
     _printRowsOff(_pr);
@@ -2716,8 +2734,8 @@ function exportPDF(tabId){
 
 // ── Admin export: print the VIEWED user's logbook, never the admin's own ──
 let _adminViewUser=null;
-function exportUserPDF(){
-  if(!_adminViewUser){exportPDF('all');return;}
+function exportUserPDF(allTime){
+  if(!_adminViewUser){exportPDF('all',allTime);return;}
   _suspendSave=true;                              // block auto-save while foreign data is on screen
   const savedD=JSON.parse(JSON.stringify(D));
   D=JSON.parse(JSON.stringify(_adminViewUser));
@@ -2729,10 +2747,10 @@ function exportUserPDF(){
     document.querySelectorAll('.tc').forEach(t=>t.classList.remove('print-active'));
     ['ts','tl','tt'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('print-active');});
     const _sw=_printSwapOn();
-    const _pr=_printRowsOn();
+    const _pr=_printRowsOn(!!allTime);
     const _origTitle=document.title;
     const _staffId=(D.profile&&D.profile.staffid)?D.profile.staffid.trim():'';
-    document.title=_staffId?(_staffId+' - Experience Logbook'):'Experience Logbook';
+    document.title=(_staffId?(_staffId+' - Experience Logbook'):'Experience Logbook')+(allTime?' (All entries)':'');
     window.print();
     document.title=_origTitle;
     _printRowsOff(_pr);
@@ -3053,7 +3071,7 @@ const DQ_TYPES=[
   {k:'notype', t:'ไม่ได้เลือก Aircraft Type',    why:'ระบุไม่ได้ว่าเป็นงาน 1st Type หรือไม่'},
   {k:'regmis', t:'Reg./P/N ไม่ตรงกับ Aircraft Type', why:'ระบุลำหรือชิ้นส่วนผิดประเภท ตรวจสอบย้อนกลับไม่ได้'},
   {k:'dup',    t:'แถวซ้ำ (วันที่ + Work Ref. + งานเดียวกัน)', why:'อาจทำให้ Tasks ถูกนับเกินจริง'},
-  {k:'over24', t:'ชั่วโมงรวมในวันเดียวเกิน 24 ชม.', why:'เป็นไปไม่ได้ทางกายภาพ ควรตรวจสอบ'}
+  {k:'over24', t:'ชั่วโมงรวมในวันเดียวเกิน 24 ชม.', why:'งานเครื่องบินในวันเดียวเกิน 24 ชม. เป็นไปไม่ได้ ควรตรวจสอบ · ไม่นับงาน Component เพราะซ่อมข้ามวันได้ และวันที่ที่ลงคือวันที่ซ่อมเสร็จ'}
 ];
 function dqScan(){
   const today=new Date();today.setHours(23,59,59,999);
@@ -3079,7 +3097,8 @@ function dqScan(){
       }
       const key=(r.date||'')+'|'+(r.workref||'')+'|'+(r.desc||'');
       if(r.date&&(r.workref||r.desc)){ if(seen[key])add('dup'); else seen[key]=1; }
-      if(d&&!isNaN(dur)&&dur>0){const dk=r.date;perDay[dk]=(perDay[dk]||0)+dur;}
+      // งาน Component ซ่อมข้ามวันได้ และลงวันที่เป็นวันเสร็จงาน ชั่วโมงทั้งงานจึงไปรวมในวันเดียว — ไม่นับในการตรวจนี้
+      if(d&&!isNaN(dur)&&dur>0&&r.actype!=='Component under C Rating'){const dk=r.date;perDay[dk]=(perDay[dk]||0)+dur;}
     });
     Object.keys(perDay).forEach(dk=>{
       if(perDay[dk]>24)issues.push({k:'over24',name:u.name,staffId:u.staffId,pos:u.position||'-',row:'-',date:dk,
@@ -3899,7 +3918,7 @@ function exportRawRows(){
   if(!confirm('ส่งออกข้อมูลดิบ '+n.toLocaleString('th-TH')+' แถว จากพนักงาน '+allUsersData.length+' คน?\n\n'
     +(r?('ช่วงเวลา '+fmtD(r.from)+' — '+fmtD(r.to)):'ทุกช่วงเวลา (ไม่จำกัด)')
     +'\n\nไฟล์อาจมีขนาดหลายเมกะไบต์ และใช้เวลาสร้างสักครู่'))return;
-  const head=['#','ชื่อ-นามสกุล','Staff ID','Position','วันที่','Aircraft Type','Reg.','Work Ref.',
+  const head=['#','ชื่อ-นามสกุล','Staff ID','Position','Completed Date (UTC)','Aircraft Type','Reg.','Work Ref.',
     'Work Description','ATA','Skill','MX Loc.','1st','2nd','3rd','4th','5th','Duration (hrs)','Sign'];
   const lines=[head.map(_csvCell).join(',')];
   let i=0;
@@ -5069,7 +5088,7 @@ function showUserModal(userData,name){
   // Point Export at the user-aware export; hide Save/Recalc inside the admin view.
   mts.querySelectorAll('button').forEach(b=>{
     const oc=b.getAttribute('onclick')||'';
-    if(oc.includes('exportPDF'))b.setAttribute('onclick','exportUserPDF()');
+    if(oc.includes('exportPDF'))b.setAttribute('onclick',oc.includes('true')?'exportUserPDF(true)':'exportUserPDF()');
     else if(oc.includes('saveAll')||oc.includes('calcSum'))b.style.display='none';
   });
   // The clone duplicated every id from #ts — invalid HTML that can break later getElementById calls.
