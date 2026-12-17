@@ -1420,7 +1420,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '4.10.5';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '4.10.6';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -1475,11 +1475,11 @@ const TASK_MAP_COMMON={
 const TASK_MAP_A={
   'preflight check':{ata:'12-13, 23-71, 31-33, 33-50, 34-13',               acts:['Servicing','Inspection','Test','',''],       dur:'1.0'},
   'daily check':    {ata:'12-13, 05-21 to 25, 05-27 to 28, 32-41, 34-13',   acts:['Servicing','Inspection','','',''],          dur:'2.0'},
-  'weekly check':   {ata:'05-21/25, 12-32, 24-21/24, 25-55, 31-36, 32-12/22, 32-40/42, 33-51, 52-10/22', acts:['Servicing','Inspection','Test','',''], dur:'2.0'},
+  'weekly check':   {ata:'05-21/25, 12-32, 24-21/24, 25-55, 31-36, 32-12/22, 32-40/42, 33-51, 38-31, 52-10/22', acts:['Servicing','Inspection','Test','',''], dur:'2.0'},
 };
 const TASK_MAP_B={
   'preflight check':{ata:'12-13, 23-71, 31-31, 33-51',                      acts:['Servicing','Inspection','Test','',''],       dur:'1.0'},
-  'daily check':    {ata:'12-12, 12-13, 12-15, 29-11, 32-00, 32-41, 33-51, 47-31', acts:['Servicing','Inspection','','',''],   dur:'2.0'},
+  'daily check':    {ata:'12-12, 12-13, 12-15, 29-11, 32-00, 32-71, 32-41, 33-51, 47-31', acts:['Servicing','Inspection','','',''],   dur:'2.0'},
   'weekly check':   {ata:'05-41, 12-14, 24-34, 31-65, 73-00',               acts:['Servicing','Inspection','Test','',''],       dur:'2.0'},
 };
 // ── ดรอปดาวน์สองชั้น: Aircraft Type & Engine -> Aircraft Reg. / Component P/N ──
@@ -2162,11 +2162,19 @@ function autoFill(inp){
 
   // Detect aircraft type from sel[0]
   const acType=(allSels[0]?allSels[0].value:'').toLowerCase();
-  const isBoeing=/boeing/i.test(acType);
-  const isAirbus=/airbus/i.test(acType);
+  let isBoeing=/boeing/i.test(acType);
+  let isAirbus=/airbus/i.test(acType);
+  // ยังไม่เลือก Aircraft Type แต่เลือกทะเบียนแล้ว → ดูฝูงบินจากทะเบียน (HS-VK = Airbus, HS-VZ/HS-VJ = Boeing)
+  // ใช้แค่หาตาราง ATA/Duration เท่านั้น ไม่เปลี่ยนค่า Aircraft Type ที่ใช้ในสูตรคำนวณ
+  if(!acType){
+    const reg=(allSels[1]?allSels[1].value:'').toUpperCase();
+    if(reg.indexOf('HS-VK')===0)isAirbus=true;
+    else if(reg.indexOf('HS-VZ')===0||reg.indexOf('HS-VJ')===0)isBoeing=true;
+  }
 
-  // Get work description
-  const desc=(allInputs[2]?allInputs[2].value:'').trim().toLowerCase();
+  // Get work description — ยอมรับเว้นวรรคเกิน / ขีด / Pre-flight
+  const desc=(allInputs[2]?allInputs[2].value:'').trim().toLowerCase()
+    .replace(/pre[\s\-_]*flight/g,'preflight').replace(/[\s\-_]+/g,' ');
   if(!desc)return;
 
   // เติม Skill ตามชนิดงาน — ทำแยกจากตาราง ATA เพื่อให้ครอบคลุมทุก Aircraft Type
@@ -2224,9 +2232,19 @@ function autoFill(inp){
       return;
     }
   }
+  // งานที่ ATA ต่างกันตามฝูงบิน (Preflight/Daily/Weekly) แต่ยังไม่รู้ฝูงบิน → บอกผู้ใช้ครั้งเดียวต่อแถว
+  if(!isAirbus&&!isBoeing&&/\b(?:preflight|daily|weekly) check\b/.test(desc)&&tr.dataset.fleetHint!=='1'){
+    tr.dataset.fleetHint='1';
+    toastMsg('ℹ️ เลือก Aircraft Type (Airbus/Boeing) ของแถวนี้ก่อน ระบบจะเติม ATA, Activity และ Duration ให้อัตโนมัติ');
+  }
 }
 // alias — called from oninput on desc
 function autoATA(inp){autoFill(inp);}
+function onRegChange(sel){
+  const tr=sel.closest('tr');if(!tr)return;
+  const descInp=tr.querySelectorAll('input')[2];
+  if(descInp&&descInp.value)autoFill(descInp);
+}
 function onAcTypeChange(sel){
   const tr=sel.closest('tr');if(!tr)return;
   const rs=tr.querySelector('select.regsel');
@@ -2247,7 +2265,7 @@ function addRow(r){
   const tr=document.createElement('tr');
   tr.innerHTML=`
     <td><input class="di" value="${esc(r.date)}" placeholder="01-JAN-25" readonly onclick="openDP(this,event)"></td>
-    <td><select style='width:100%;border:none;background:transparent;font-size:10.5px' onchange='onAcTypeChange(this)'>${AC_T.map(o=>`<option${o===r.actype?' selected':''}>${o}</option>`).join('')}</select></td><td><select class="regsel" style='width:100%;border:none;background:transparent;font-size:10.5px'>${regOpts(r.actype,r.reg)}</select></td>
+    <td><select style='width:100%;border:none;background:transparent;font-size:10.5px' onchange='onAcTypeChange(this)'>${AC_T.map(o=>`<option${o===r.actype?' selected':''}>${o}</option>`).join('')}</select></td><td><select class="regsel" style='width:100%;border:none;background:transparent;font-size:10.5px' onchange='onRegChange(this)'>${regOpts(r.actype,r.reg)}</select></td>
     <td><input class="wref" value="${esc(r.workref)}" placeholder="WO No." style="width:100%;border:none;background:transparent;font-size:10.5px" onchange="checkDupWO(this)" onblur="checkDupWO(this)"></td>
     <td><input value="${esc(r.desc)}" placeholder="Work Description" style="width:100%;border:none;background:transparent;font-size:10.5px" oninput="autoATA(this)"></td>
     <td><input value="${esc(r.ata)}" placeholder="ATA" style="width:100%;border:none;background:transparent;font-size:10.5px"></td>
