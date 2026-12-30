@@ -1210,7 +1210,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
 .pos-list label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:#1A1D24}
 .pos-list label:hover{background:#FFF1F3}
 .pos-list input{width:16px;height:16px;accent-color:#E4002B;margin:0}
-@media print{.possel{display:none!important}}
+@media print{html body .possel{display:block!important}html body .possel .pos-list{display:none!important}html body .possel>summary{border:0!important;border-bottom:1px solid #DADDE3!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;min-height:0!important;padding:1px 0!important;font-size:11px!important;font-weight:600!important;line-height:1.35!important;color:#1A1A1A!important}html body .possel>summary::after{display:none!important}html body .possel>summary span{white-space:normal!important;overflow:visible!important;color:#1A1A1A!important}html body .possel>summary .ph{color:#94A3B8!important;font-weight:400!important}}
 @media screen and (max-width:600px){.igrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.igrid .ifield{min-width:0}.igrid .ifield input:not([type=checkbox]),.igrid .ifield select{min-width:0;width:100%;box-sizing:border-box}.pos-list{width:calc(200% + 12px)}}
 /* ══ v5.15: ผลราย Position ══ */
 .pchips{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -1965,7 +1965,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.16.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.16.2';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
