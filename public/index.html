@@ -783,21 +783,21 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
 #ta h2[style*="color:#1a3a6b"]{color:#1A1A1A!important}
 #tools-btn{background:#fff!important;color:#334155!important;border:1px solid #E0E0E0!important}
 /* ══ Summary ══ */
-#ts [style*="background:#fdf9f0"]{background:#fff!important;border:1px solid #E6E9F0!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(20,24,31,.04),0 6px 20px rgba(20,24,31,.05)}
-#ts [style*="background:#2a2a2a"],#ts [style*="background:#3a3a3a"]{background:#fff!important;color:#1A1A1A!important;font-size:14px!important;padding:13px 16px!important;border-bottom:1px solid #EEF0F4}
-#ts [style*="background:#c00000"]{background:#fff!important;color:#475569!important;font-size:12px!important;padding:12px 16px!important;border-bottom:1px solid #EEF0F4}
-#ts [style*="background:#c00000"] span{color:#475569!important}
-#ts [style*="background:#f9f5ec"]{background:#F8FAFC!important}
-#ts [style*="background:#f9f5ec"]:has(.rp){background:#F0FDF4!important}
-#ts [style*="background:#f9f5ec"]:has(.rp) #s1w_big,#ts [style*="background:#f9f5ec"]:has(.rp) #s1t_big{color:#15803D!important}
-#ts [style*="background:#f9f5ec"]:has(.rf){background:#FEF2F2!important}
-#ts [style*="background:#f9f5ec"]:has(.rf) #s1w_big,#ts [style*="background:#f9f5ec"]:has(.rf) #s1t_big{color:#B91C1C!important}
-#ts #s1w_big,#ts #s1t_big{font-size:36px!important;font-weight:800!important}
-#ts [style*="background:#f0ead8"]{background:#FDECEC!important}
-#ts [style*="background:#f0ead8"] th,#ts [style*="background:#f0ead8"] td{color:#7A0F14!important;border-color:#F6D5D8!important}
-#ts [style*="background:#f8f4ea"]{background:#FAFBFD!important}
-#ts [style*="background:#fafafa"]{background:#fff!important;color:#6B6B6B!important}
-#ts [style*="border-bottom:2px solid #e31837"]{color:#C8001F!important;border-bottom-color:#E12127!important}
+:is(#ts,#mts) [style*="background:#fdf9f0"]{background:#fff!important;border:1px solid #E6E9F0!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(20,24,31,.04),0 6px 20px rgba(20,24,31,.05)}
+:is(#ts,#mts) [style*="background:#2a2a2a"],:is(#ts,#mts) [style*="background:#3a3a3a"]{background:#fff!important;color:#1A1A1A!important;font-size:14px!important;padding:13px 16px!important;border-bottom:1px solid #EEF0F4}
+:is(#ts,#mts) [style*="background:#c00000"]{background:#fff!important;color:#475569!important;font-size:12px!important;padding:12px 16px!important;border-bottom:1px solid #EEF0F4}
+:is(#ts,#mts) [style*="background:#c00000"] span{color:#475569!important}
+:is(#ts,#mts) [style*="background:#f9f5ec"]{background:#F8FAFC!important}
+:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rp){background:#F0FDF4!important}
+:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rp) #s1w_big,:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rp) #s1t_big{color:#15803D!important}
+:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rf){background:#FEF2F2!important}
+:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rf) #s1w_big,:is(#ts,#mts) [style*="background:#f9f5ec"]:has(.rf) #s1t_big{color:#B91C1C!important}
+:is(#ts,#mts) #s1w_big,:is(#ts,#mts) #s1t_big{font-size:36px!important;font-weight:800!important}
+:is(#ts,#mts) [style*="background:#f0ead8"]{background:#FDECEC!important}
+:is(#ts,#mts) [style*="background:#f0ead8"] th,:is(#ts,#mts) [style*="background:#f0ead8"] td{color:#7A0F14!important;border-color:#F6D5D8!important}
+:is(#ts,#mts) [style*="background:#f8f4ea"]{background:#FAFBFD!important}
+:is(#ts,#mts) [style*="background:#fafafa"]{background:#fff!important;color:#6B6B6B!important}
+:is(#ts,#mts) [style*="border-bottom:2px solid #e31837"]{color:#C8001F!important;border-bottom-color:#E12127!important}
 .grA{background:#1D4ED8}.grB{background:#15803D}.grC{background:#C2410C}
 .grD{background:#fff;color:#334155;border:1.5px solid #64748B;line-height:21px}
 .gfill{background:#E12127}
@@ -816,16 +816,14 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
 .user-avatar{width:26px;height:26px}
 .btn-logout{box-shadow:none;background:#FDECEC;color:#B81820}
 .tabs{border-bottom:0}
-.tc{max-width:1240px;margin:0 auto}
-#tl.tc{max-width:none}
 /* Summary: แถบชื่อพนักงาน + รูปปีกเครื่องบิน */
-#ts .ts-top{position:relative;overflow:hidden;background:#fff;border:1px solid #E6E9F0;border-bottom:3px solid #E12127;border-radius:14px 14px 0 0;padding:20px 24px!important;margin-bottom:16px!important;align-items:flex-end!important;min-height:92px}
-#ts .ts-top::after{content:"";position:absolute;top:0;right:0;bottom:0;width:56%;background:var(--photo) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
-#ts .ts-top>*{position:relative;z-index:1}
-#ts .ts-ident{font-size:13px!important;color:#475569!important}
-#ts #sn{display:block;font-size:26px;font-weight:800;color:#1A1A1A!important;margin-bottom:2px}
-#ts #sn + span{display:none}
-#ts .ts-actions{background:rgba(255,255,255,.92);padding:6px;border-radius:12px}
+:is(#ts,#mts) .ts-top{position:relative;overflow:hidden;background:#fff;border:1px solid #E6E9F0;border-bottom:3px solid #E12127;border-radius:14px 14px 0 0;padding:20px 24px!important;margin-bottom:16px!important;align-items:flex-end!important;min-height:92px}
+:is(#ts,#mts) .ts-top::after{content:"";position:absolute;top:0;right:0;bottom:0;width:56%;background:var(--photo) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+:is(#ts,#mts) .ts-top>*{position:relative;z-index:1}
+:is(#ts,#mts) .ts-ident{font-size:13px!important;color:#475569!important}
+:is(#ts,#mts) .ts-ident>b:first-child{display:block;font-size:26px;font-weight:800;color:#1A1A1A!important;margin-bottom:2px}
+:is(#ts,#mts) .ts-ident>b:first-child + span{display:none}
+:is(#ts,#mts) .ts-actions{background:rgba(255,255,255,.92);padding:6px;border-radius:12px}
 /* Logbook: ช่องประวัติอยู่ในการ์ด */
 .igrid{background:#fff;border:1px solid #E6E9F0;border-radius:14px;padding:16px 20px;box-shadow:0 1px 2px rgba(20,24,31,.04),0 6px 20px rgba(20,24,31,.05)}
 /* Admin: ตัวเลขเป็นกล่อง */
@@ -844,6 +842,35 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
 .tabs{position:absolute;top:0;left:410px;height:56px;margin:0;padding:0;background:transparent;flex-wrap:nowrap;align-items:stretch}
 .tab{display:flex;align-items:center;padding:0 12px}
 #admin-tab{border-radius:0}
+}
+
+/* ══ v5.2: เมนู "เพิ่มเติม" ในแท็บ Logbook + หน้าต่างแอดมินดูข้อมูลพนักงาน ══ */
+@media screen{
+details.lbmore{position:relative;display:inline-block}
+details.lbmore>summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer;user-select:none}
+details.lbmore>summary::-webkit-details-marker{display:none}
+.lbmenu{position:absolute;z-index:600;top:calc(100% + 6px);left:0;min-width:230px;background:#fff;border:1px solid #E6E9F0;border-radius:12px;padding:6px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(15,23,42,.16)}
+.lbmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;font:500 13px Inter,"IBM Plex Sans Thai",sans-serif;color:#334155;cursor:pointer}
+.lbmenu button:hover{background:#F6F7FB}
+.lbmenu .adm-only{width:100%}
+.lbmenu-sep{height:1px;background:#E6E9F0;margin:4px 6px}
+/* หน้าต่างแอดมินดูข้อมูลพนักงาน: เต็มจอ + หน้าตาใหม่ */
+#admin-modal{padding:0!important;background:#F6F7FB!important}
+#admin-modal>div{border-radius:0!important;min-height:100%;background:#F6F7FB!important;box-shadow:none!important}
+#admin-modal [style*="background:#f5c000"]{background:#E12127!important;border-bottom:4px solid #FFC61A;padding:12px 24px!important}
+#admin-modal [style*="background:#f5c000"] div{color:#fff!important;letter-spacing:0!important}
+#admin-modal [style*="background:#f5c000"] strong{color:#fff}
+#admin-modal button[style*="background:#1a6b2e"]{background:#fff!important;color:#B81820!important;border-radius:9px!important;box-shadow:0 1px 2px rgba(15,23,42,.12),0 3px 8px rgba(15,23,42,.12)}
+#admin-modal button[style*="background:#c00000"]{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:9px!important}
+#admin-modal [style*="background:#fff5f5"]{background:#fff!important;border-bottom:1px solid #E6E9F0!important;padding:12px 24px!important;color:#334155;flex-wrap:wrap}
+#admin-modal [style*="background:#e8e2d0"]{background:#fff!important;padding:0 18px!important;gap:6px!important;border-bottom:1px solid #E6E9F0}
+#admin-modal button[id^="mtab"]{background:transparent!important;color:#6B6B6B!important;box-shadow:none!important;border-radius:0!important;border-bottom:3px solid transparent!important;padding:12px 12px 10px!important;font-size:13.5px!important}
+#admin-modal button[id^="mtab"][style*="inset"]{color:#B81820!important;font-weight:700!important;border-bottom-color:#E12127!important}
+#admin-modal .modal-tc{padding:8px 8px}
+#admin-modal #mtl table,#admin-modal #mtt table{background:#fff;border:1px solid #E6E9F0;border-radius:12px;overflow:hidden}
+#admin-modal [style*="background:#b00000"]{background:#FDECEC!important;color:#7A0F14!important}
+#admin-modal [style*="rgb(253, 248, 240)"]{background:#FAFBFD!important}
+#admin-modal #mtl td,#admin-modal #mtt td{border-top:1px solid #EEF0F4}
 }
 </style>
 </head>
@@ -929,9 +956,9 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
     <div class="ts-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
       <span style="font-size:11px;color:#888;white-space:nowrap">📅 <span id="spd">-</span></span>
       <button class="btn bb" onclick="calcSum()" style="padding:5px 12px">🔄 คำนวณใหม่</button>
-      <button class="btn" style="background:#1a6b2e;color:#fff;padding:5px 12px" onclick="saveAll()">💾 บันทึก</button>
-      <button class="btn adm-only" style="background:#2c5f2e;color:#fff;padding:5px 12px" onclick="exportPDF('all')">📄 Export PDF</button>
-      <button class="btn adm-only" style="background:#fff;color:#2c5f2e;border:1px solid #2c5f2e;padding:5px 12px" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
+      <button class="btn bb" onclick="saveAll()">💾 บันทึก</button>
+      <button class="btn bp adm-only" onclick="exportPDF('all')">📄 Export PDF</button>
+      <button class="btn bp adm-only" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
     </div>
   </div>
 
@@ -1169,18 +1196,25 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
   </div>
 
   <div class="tbar">
-    <button class="btn bg" onclick="addRowNew()">+ เพิ่มแถว</button>
-    <button class="btn" style="background:#eef2fa;color:#1a3a6b;border:1px solid #c9d6ea" onclick="setAllYears(true)" title="กางทุกปี">▾ กางทุกปี</button>
-    <button class="btn" style="background:#eef2fa;color:#1a3a6b;border:1px solid #c9d6ea" onclick="setAllYears(false)" title="ยุบปีก่อนหน้า เหลือแค่ปีปัจจุบัน">▸ ยุบปีเก่า</button>
-    <button class="btn" style="background:#fff0f0;color:#c00000;border:1px solid #fbbcbc" onclick="toggleFilter()">🔍 Filter</button>
-    <button class="btn adm-only" style="background:#2c5f2e;color:#fff" onclick="exportPDF('all')">📄 Export PDF</button>
-    <button class="btn adm-only" style="background:#fff;color:#2c5f2e;border:1px solid #2c5f2e" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
-    <button class="btn bb" onclick="saveAll()">💾 บันทึก</button>
-    <button class="btn bp" onclick="exportData()" title="Export ข้อมูลเป็น JSON (สำรองข้อมูล)">📦 Export JSON</button>
-    <button class="btn bt adm-only" onclick="document.getElementById('ifile').click()" title="Import ข้อมูลจาก JSON (เฉพาะแอดมิน)">📂 Import JSON</button>
+    <button class="btn bb" onclick="addRowNew()">+ เพิ่มแถว</button>
+    <button class="btn bp" onclick="toggleFilter()">🔍 ค้นหา / กรอง</button>
+    <button class="btn bp" onclick="saveAll()">💾 บันทึก</button>
+    <details class="lbmore">
+      <summary class="btn bp">เพิ่มเติม ▾</summary>
+      <div class="lbmenu" onclick="if(event.target.closest('button'))this.parentNode.open=false">
+        <button onclick="setAllYears(true)">▾ กางทุกปี</button>
+        <button onclick="setAllYears(false)" title="ยุบปีก่อนหน้า เหลือแค่ปีปัจจุบัน">▸ ยุบปีเก่า</button>
+        <button onclick="exportData()" title="Export ข้อมูลเป็น JSON (สำรองข้อมูล)">📦 Export JSON</button>
+        <div class="lbmenu-sep adm-only"></div>
+        <button class="adm-only" onclick="exportPDF('all')">📄 Export PDF</button>
+        <button class="adm-only" onclick="exportPDF('all',true)" title="พิมพ์ Logbook ทุกรายการตั้งแต่งานแรกที่ลง (ไม่ตัด 24 เดือน) — ตัวเลข Summary ยังคิดตามช่วงประเมินเดิม">📚 PDF ทั้งหมด</button>
+        <button class="adm-only" onclick="document.getElementById('ifile').click()" title="Import ข้อมูลจาก JSON (เฉพาะแอดมิน)">📂 Import JSON</button>
+      </div>
+    </details>
     <input type="file" id="ifile" accept=".json" style="display:none" onchange="importData(event)">
     <span class="savind" id="sind"></span><span id="userkey_disp" style="font-size:10px;color:#aaa;margin-left:8px"></span>
   </div>
+
 
   <!-- Filter Bar -->
   <div class="filter-bar" id="filterBar">
@@ -1239,7 +1273,7 @@ table.lg td,.ttbl td{border-color:#EEF0F4}
     <div style="font-size:12px;color:#555"><b>Name:</b> <span id="tn">-</span> &nbsp;|&nbsp; <b>Staff ID:</b> <span id="tsi">-</span></div>
     <button class="btn bg" onclick="addTRow()">+ เพิ่ม Training</button>
     <button class="btn bb" onclick="saveAll()">💾 บันทึก</button>
-    <button class="btn adm-only" style="background:#2c5f2e;color:#fff" onclick="exportPDF('all')">📄 Export PDF</button>
+    <button class="btn bp adm-only" onclick="exportPDF('all')">📄 Export PDF</button>
     <span style="font-size:11px;color:#e65100;font-weight:700;margin-left:auto">⚠ Training เพิ่มได้สูงสุด 20% ของ 1st Type Working Days</span>
   </div>
   <div class="tbl-scroll">
@@ -1581,7 +1615,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.1.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.2.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -5310,5 +5344,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <button id="to-top" title="กลับขึ้นบนสุด" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>/* ปิดเมนู "เพิ่มเติม" เมื่อคลิกที่อื่น */document.addEventListener("click",function(e){document.querySelectorAll("details.lbmore[open]").forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
 </body>
 </html>
