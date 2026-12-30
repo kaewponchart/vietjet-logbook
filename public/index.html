@@ -1175,6 +1175,52 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
 }
 
 @media (max-width:900px){#login-screen{grid-template-columns:minmax(0,1fr)!important}#login-screen .login-card{max-width:none!important;width:auto!important;box-sizing:border-box}}
+/* ══ v5.12: ลดขอบรอบเนื้อหาทุกแท็บ ══ */
+@media screen{
+.page{padding:0 10px 12px!important}
+.hbar,.tabs{margin-left:-10px!important;margin-right:-10px!important}
+.tc{padding:14px 0 18px!important}
+}
+@media screen and (min-width:1180px){.tabs{left:398px!important}}
+/* ══ v5.13: ป้ายช่วงประเมินในหน้า Admin ══ */
+@media screen{
+.adm-pchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#FDECEE;color:#C8001F;font:700 13px/1.2 'Inter','IBM Plex Sans Thai',sans-serif;letter-spacing:.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-pchip b{font-weight:500;color:#9F1D2A;letter-spacing:0;margin-right:2px}
+.adm-pchip i{font-style:normal;font-weight:500;color:#9F1D2A}
+}
+@media print{.adm-pchip{display:none!important}}
+/* ══ v5.14: เกณฑ์ตำแหน่ง Structure ══ */
+.st-rule{padding:8px 14px;font-size:13px;line-height:1.45;border-top:1px solid #eee}
+.st-rule.ok{background:#DCFCE7;color:#15803D}
+.st-rule.no{background:#F8FAFC;color:#475569}
+.st-rule b{font-weight:700;margin-right:4px}
+@media print{.st-rule{font-size:9px!important;padding:4px 10px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* ══ v5.14: Position เลือกได้หลายค่า ══ */
+.possel{position:relative}
+.possel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:40px;padding:8px 34px 8px 12px;border:1px solid #DCE1EA;border-radius:9px;background:#fff;font:400 14px/1.35 'Inter','IBM Plex Sans Thai',sans-serif;color:#1A1D24;box-shadow:0 1px 2px rgba(16,24,40,.06);position:relative}
+.possel>summary::-webkit-details-marker{display:none}
+.possel>summary::after{content:'';position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid #64748B;border-bottom:1.6px solid #64748B;transform:translateY(-70%) rotate(45deg)}
+.possel[open]>summary{border-color:#E4002B;box-shadow:0 0 0 3px rgba(228,0,43,.12)}
+.possel>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.possel>summary .ph{color:#94A3B8}
+.pos-list{position:absolute;z-index:60;left:auto;right:0;width:100%;max-width:calc(100vw - 24px);top:calc(100% + 4px);min-width:260px;background:#fff;border:1px solid #E6E9F0;border-radius:12px;box-shadow:0 12px 28px rgba(16,24,40,.14);padding:6px}
+.pos-hint{font-size:11.5px;color:#6B7687;padding:4px 10px 6px}
+.pos-list label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:#1A1D24}
+.pos-list label:hover{background:#FFF1F3}
+.pos-list input{width:16px;height:16px;accent-color:#E4002B;margin:0}
+@media print{.possel{display:none!important}}
+@media screen and (max-width:600px){.igrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.igrid .ifield{min-width:0}.igrid .ifield input:not([type=checkbox]),.igrid .ifield select{min-width:0;width:100%;box-sizing:border-box}.pos-list{width:calc(200% + 12px)}}
+/* ══ v5.15: ผลราย Position ══ */
+.pchips{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pchip{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;line-height:1.2;padding:3px 9px;border-radius:999px;border:1px solid}
+.pchip.ok{background:#DCFCE7;color:#15803D;border-color:#BBF7D0}
+.pchip.no{background:#FEE2E2;color:#B91C1C;border-color:#FECACA}
+.st-rule.pr{background:#fff;padding:10px 14px}
+.pr-h{font-size:11px;font-weight:700;color:#6B7687;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.pr-i{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 10px;border-radius:8px;margin-top:4px}
+.pr-i.ok{background:#DCFCE7;color:#15803D}.pr-i.no{background:#FEE2E2;color:#B91C1C}
+.pr-i b{font-weight:700}.pr-i span{font-size:12.5px;opacity:.9}
+@media print{.pr-i{padding:2px 8px!important;margin-top:2px!important;font-size:9px!important}.pr-i span{font-size:8.5px!important}.pr-h{font-size:8px!important;margin-bottom:2px!important}.pchip{font-size:8px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1289,6 +1335,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
             <div style="margin-top:6px" id="s1tr">-</div>
           </div>
         </div>
+        <div id="s1st" class="st-rule" style="display:none"></div>
         <div style="padding:4px 12px;font-size:10px;color:#aaa;background:#fafafa">* Training hrs (Extra 20%) นับรวมใน Working Days &nbsp;·&nbsp; ผ่านเมื่อครบ ≥100 Working Days หรือ ≥180 Tasks อย่างใดอย่างหนึ่ง</div>
       </div>
     </div>
@@ -1441,13 +1488,9 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
     <div class="ifield"><label>Staff ID</label><input id="pS" placeholder="Staff ID" oninput="spro()"></div>
     <div class="ifield"><label>AMEL No.</label><input id="pA" placeholder="AMEL No." oninput="spro()"></div>
     <div class="ifield"><label>Position</label>
-      <select id="pP" onchange="spro()">
-        <option value="">-- Select --</option>
-        <option>Aircraft Certifying Staff</option><option>Component Certifying Staff</option>
-        <option>Aircraft Mechanic</option><option>Component Mechanic</option>
-        <option>Specialized Service - NDT</option><option>Specialized Service - Structure</option>
-        <option>Support Staff</option><option>Other</option>
-      </select>
+      <input type="hidden" id="pP">
+      <details class="possel" id="pP-dd"><summary><span id="pP-txt" class="ph">-- Select --</span></summary>
+        <div class="pos-list"><div class="pos-hint">เลือกได้มากกว่าหนึ่ง</div><label><input type="checkbox" value="Aircraft Certifying Staff" onchange="posPick()"><span>Aircraft Certifying Staff</span></label><label><input type="checkbox" value="Component Certifying Staff" onchange="posPick()"><span>Component Certifying Staff</span></label><label><input type="checkbox" value="Aircraft Mechanic" onchange="posPick()"><span>Aircraft Mechanic</span></label><label><input type="checkbox" value="Component Mechanic" onchange="posPick()"><span>Component Mechanic</span></label><label><input type="checkbox" value="Specialized Service - NDT (ET)" onchange="posPick()"><span>Specialized Service - NDT (ET)</span></label><label><input type="checkbox" value="Specialized Service - NDT (PT)" onchange="posPick()"><span>Specialized Service - NDT (PT)</span></label><label><input type="checkbox" value="Specialized Service - NDT (UT)" onchange="posPick()"><span>Specialized Service - NDT (UT)</span></label><label><input type="checkbox" value="Specialized Service - NDT (MT)" onchange="posPick()"><span>Specialized Service - NDT (MT)</span></label><label><input type="checkbox" value="Specialized Service - Structure" onchange="posPick()"><span>Specialized Service - Structure</span></label><label><input type="checkbox" value="Specialized Service - Borescope" onchange="posPick()"><span>Specialized Service - Borescope</span></label><label><input type="checkbox" value="Support Staff" onchange="posPick()"><span>Support Staff</span></label><label><input type="checkbox" value="Other" onchange="posPick()"><span>Other</span></label></div></details>
     </div>
   </div>
 
@@ -1846,7 +1889,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
     </select>
     <i class="adm-sep"></i>
     <select id="admin-pmode" onchange="onAdminPM()" title="ช่วงเวลาที่ใช้ประเมิน">
-      <option value="all">📅 24 เดือนล่าสุด (ค่าเริ่มต้น)</option>
+      <option value="all">📅 24 เดือนล่าสุด</option>
       <option value="custom">📅 กำหนดเอง (Custom)</option>
     </select>
     <span id="admin-pdates" style="display:none;align-items:center;gap:5px">
@@ -1854,6 +1897,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
       <span style="color:#aaa">→</span>
       <input type="date" id="admin-to" onchange="onAdminTo()" title="ถึง (To)">
     </span>
+    <span id="admin-pchip" class="adm-pchip" title="ช่วงเวลาที่ใช้ประเมินพนักงานทุกคนในตาราง"></span>
     <span id="admin-period-note" style="display:none">ช่วงประเมิน 24 เดือนล่าสุด</span>
   </div>
 
@@ -1877,7 +1921,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
   <div class="crit-note" style="background:#f4f7fd;border:1px solid #d5e0f5;border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:11px;color:#445;line-height:1.7">
     <b style="color:#1a3a6b">เกณฑ์การประเมิน (TCAR AIR Part 145.A.35):</b>
     <b>1st Type</b> = งานบน AIRBUS A320/321 (ทุกเครื่องยนต์), BOEING 737-8, Component C-Rating (C5 / C15 / C18) และ Specialized Service &nbsp;·&nbsp;
-    ผ่านเมื่อครบ <b>≥100 Working Days</b> (ชม.รวม ÷ 8 + เครดิตเทรนนิ่งสูงสุด 20%) <b>หรือ ≥180 Tasks</b> อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน — ใช้เกณฑ์เดียวกันทุก Position
+    ผ่านเมื่อครบ <b>≥100 Working Days</b> (ชม.รวม ÷ 8 + เครดิตเทรนนิ่งสูงสุด 20%) <b>หรือ ≥180 Tasks</b> อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน — Position <b>Specialized Service</b> ผ่านได้อีกทาง: <b>Structure</b> มีงาน Structure ≥1 ใน 12 เดือน · <b>NDT (ET/PT/UT/MT)</b> method ที่เลือก ≥4 รายการใน 12 เดือน (แยกแต่ละ method) · <b>Borescope</b> BSI ≥4 ในปีปัจจุบัน — ถ้าเลือกหลาย Position ต้องผ่านทุกตำแหน่ง
   </div>
 
   <!-- Table -->
@@ -1919,7 +1963,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.11.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.16.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -2476,11 +2520,24 @@ function spro(){
 }
 function syncPro(){
   sv('pN',D.profile.name);sv('pS',D.profile.staffid);
-  sv('pA',D.profile.amel);sv('pP',D.profile.position);
+  sv('pA',D.profile.amel);sv('pP',D.profile.position);posSync();
   sh('sn',D.profile.name||'-');sh('ssi',D.profile.staffid||'-');sh('spo',D.profile.position||'-');
   const tn=document.getElementById('tn');if(tn)tn.textContent=D.profile.name||'-';
   const tsi=document.getElementById('tsi');if(tsi)tsi.textContent=D.profile.staffid||'-';
 }
+const POS_SPLIT=v=>String(v||'').split(/\s*,\s*/).map(x=>x.trim()).filter(Boolean);
+function posList(v){const a=POS_SPLIT(v);return a.length?a:['-'];}
+function posHas(v,p){return posList(v).includes(p);}
+function posSync(){
+  const v=gv('pP'),a=POS_SPLIT(v),t=document.getElementById('pP-txt');
+  document.querySelectorAll('#pP-dd input[type=checkbox]').forEach(c=>{c.checked=a.includes(c.value);});
+  if(t){t.textContent=a.length?a.join(', '):'-- Select --';t.className=a.length?'':'ph';t.title=a.join('\n');}
+}
+function posPick(){
+  const a=[...document.querySelectorAll('#pP-dd input[type=checkbox]:checked')].map(c=>c.value);
+  sv('pP',a.join(', '));posSync();spro();
+}
+document.addEventListener('click',e=>{const d=document.getElementById('pP-dd');if(d&&d.open&&!d.contains(e.target))d.open=false;});
 function gv(id){const e=document.getElementById(id);return e?e.value:'';}
 function sv(id,v){const e=document.getElementById(id);if(e)e.value=v||'';}
 function sh(id,h){const e=document.getElementById(id);if(e)e.innerHTML=h;}
@@ -3282,7 +3339,7 @@ function exportUserPDF(allTime){
 // ══ SUMMARY ═════════════════════════════════════════════════════════════════
 function res(ok){return ok?'<span class="rp">✓ Pass</span>':'<span class="rf">✗ Fail</span>';}
 // ── แกนคำนวณ compliance (ใช้ร่วมกันทั้ง Summary ของ user และตาราง Admin) ──
-function compCore(rows,training,fr,to){
+function compCore(rows,training,fr,to,pos){
   const vr=(rows||[]).filter(r=>r.date&&pDate(r.date));
   const ip=(r,f,t)=>{const d=pDate(r.date);return d&&d>=f&&d<=t;};
   // ทุกงานถือเป็น 1st Type ทั้งหมด — Component C18 นับเป็น 1st Type แล้ว (ยกเลิกแนวคิด 2nd Type)
@@ -3297,13 +3354,36 @@ function compCore(rows,training,fr,to){
   const fr12=new Date(to);fr12.setMonth(fr12.getMonth()-12);fr12.setHours(0,0,0,0);
   const r12=vr.filter(r=>ip(r,fr12,to));
   const cy=to.getFullYear();
-  const cnt12=m=>r12.filter(r=>r.skill&&r.skill.includes(m)).length;
+  // UT: นับเฉพาะ Non Destructive Testing (UT) — ไม่รวม Skill "Utility (UT)"
+  const isM=(r,m)=>r.skill&&r.skill.includes(m)&&(m!=='(UT)'||/Destructive/i.test(r.skill));
+  const cnt12=m=>r12.filter(r=>isM(r,m)).length;
   const et=cnt12('(ET)'),pt=cnt12('(PT)'),mt=cnt12('(MT)'),ut=cnt12('(UT)');
   const st2=r12.filter(r=>r.actype&&r.actype.includes('Specialized Service - Structure')).length;
   const bsi=rp.filter(r=>r.skill&&r.skill.includes('BSI')&&pDate(r.date)&&pDate(r.date).getFullYear()===cy).length;
-  return{vr,rp,r12,wd1,ex,wd1t,t1,
+  // เกณฑ์รายตำแหน่ง (Position เลือกได้หลายค่า):
+  //  ทุกตำแหน่ง: ≥100 WD หรือ ≥180 Tasks (TCAR AIR Part 145.A.35)
+  //  Specialized Service - Structure: หรือ Structure ≥1 ใน 12 เดือนล่าสุด
+  //  Specialized Service - NDT (ET/PT/UT/MT): หรือ method นั้น ≥4 รายการใน 12 เดือนล่าสุด (แยกตามที่เลือก)
+  //  Specialized Service - NDT (ค่าเก่า ไม่ระบุ method): หรือ ET/PT/MT/UT ≥1 ครบทุก method ใน 12 เดือน
+  //  Specialized Service - Borescope: หรือ BSI ≥4 ในปีปัจจุบัน
+  const base=wd1t>=100||t1>=180;
+  const ndtOk=et>=1&&pt>=1&&mt>=1&&ut>=1,stOk=st2>=1,bsiOk=bsi>=4;
+  const _pl=String(pos||'').split(/\s*,\s*/).map(x=>x.trim()).filter(Boolean);
+  const posRes=(_pl.length?_pl:['']).map(p=>{
+    let k='',alt=false;
+    if(/Specialized Service\s*-\s*Structure/i.test(p)){k='st';alt=stOk;}
+    else if(/Specialized Service\s*-\s*NDT\s*\((ET|PT|MT|UT)\)/i.test(p)){const m=p.match(/\((ET|PT|MT|UT)\)/i)[1].toUpperCase();k='ndt'+m;alt=({ET:et,PT:pt,MT:mt,UT:ut})[m]>=4;}
+    else if(/Specialized Service\s*-\s*NDT/i.test(p)){k='ndt';alt=ndtOk;}
+    else if(/Specialized Service\s*-\s*Borescope/i.test(p)){k='bsi';alt=bsiOk;}
+    return{p:p||'-',k:k,pass:base||alt,by:base?'base':(alt?k:'')};
+  });
+  return{vr,rp,r12,wd1,ex,wd1t,t1,base,
     // TCAR AIR Part 145.A.35: ผ่านถ้าครบ 100 Working Days "หรือ" 180 Tasks อย่างใดอย่างหนึ่ง
-    pass1:wd1t>=100||t1>=180,
+    // ผลรายตำแหน่ง: ทุกตำแหน่งที่เลือกต้องผ่านเกณฑ์ของตัวเอง
+    posRes:posRes,
+    stRule:posRes.some(x=>x.k==='st'&&x.by==='st'),
+    isStPos:posRes.some(x=>x.k==='st'),
+    pass1:posRes.every(x=>x.pass),
     et,pt,mt,ut,st2,bsi,
     ndtPass:et>=1&&pt>=1&&mt>=1&&ut>=1,       // NDT ต้อง current ครบทุก method
     stPass:st2>=1};
@@ -3313,7 +3393,7 @@ function calcSum(){
   const p=getPeriod();const to=p.to,fr=p.from;
   const spd=document.getElementById('spd');if(spd)spd.textContent=fmtD(fr)+' to '+fmtD(to);
   const rows=D.rows||[];
-  const c=compCore(rows,D.training,fr,to);
+  const c=compCore(rows,D.training,fr,to,(D.profile||{}).position);
   const vr=c.vr,rp=c.rp;
   function ha(r,a){return[r.a1,r.a2,r.a3,r.a4,r.a5].some(x=>x&&x.includes(a));}
   const ex=c.ex,wd1t=c.wd1t,t1=c.t1;
@@ -3343,7 +3423,7 @@ function calcSum(){
   // ถ้ามีการกำหนดช่วงเวลาเอง (custom period หรือ Admin override): คิดเฉพาะงานในช่วงนั้น
   const ndtCustom=(D.pmode==='custom'&&D.pfrom&&D.pto);
   const ndtSrc=ndtCustom?rp:vr;
-  function ndtHrsAll(m){return ndtSrc.filter(r=>r.skill&&r.skill.includes(m)).reduce((s,r)=>s+parseFloat(r.dur||0),0);}
+  function ndtHrsAll(m){return ndtSrc.filter(r=>r.skill&&r.skill.includes(m)&&(m!=='(UT)'||/Destructive/i.test(r.skill))).reduce((s,r)=>s+parseFloat(r.dur||0),0);}
   sh('aHrsMode',ndtCustom?'ตามช่วง':'ทั้งหมด');
   sh('ndtNote',ndtCustom
     ?'* NDT (ET/PT/MT/UT): <b>Total Hrs</b> = ชั่วโมงเฉพาะ<b>ช่วงเวลาที่เลือก</b> ('+fmtD(fr)+' — '+fmtD(to)+') — ส่วน <b>Tasks</b> และ <b>Result</b> ประเมินจากงานใน 12 เดือนล่าสุดนับจากวันที่ To'
@@ -3355,6 +3435,13 @@ function calcSum(){
   sh('amt',mt);sh('amtH',ndtHrsAll('(MT)').toFixed(1));sh('amtr',res(mt>=1));
   sh('aut',ut);sh('autH',ndtHrsAll('(UT)').toFixed(1));sh('autr',res(ut>=1));
   sh('ast',st2);sh('astr',res(st2>=1));
+  const _sr=document.getElementById('s1st');
+  if(_sr){const pr=c.posRes||[];const show=pr.length>1||pr.some(x=>x.k);
+    if(!show){_sr.style.display='none';}
+    else{_sr.style.display='';_sr.className='st-rule pr';
+      const how={base:'ครบ Working Days/Tasks',st:'Structure '+st2+' รายการใน 12 เดือน (≥1)',ndt:'NDT ครบ ET/PT/MT/UT ใน 12 เดือน',ndtET:'ET '+et+' รายการใน 12 เดือน (≥4)',ndtPT:'PT '+pt+' รายการใน 12 เดือน (≥4)',ndtUT:'UT '+ut+' รายการใน 12 เดือน (≥4)',ndtMT:'MT '+mt+' รายการใน 12 เดือน (≥4)',bsi:'BSI '+bsi+' ครั้งในปีนี้ (≥4)'};
+      const need={'':'',st:' หรือ Structure ≥1 ใน 12 เดือน (ตอนนี้ '+st2+')',ndt:' หรือ NDT ET/PT/MT/UT ≥1 ครบทุก method ใน 12 เดือน',ndtET:' หรือ ET ≥4 ใน 12 เดือน (ตอนนี้ '+et+')',ndtPT:' หรือ PT ≥4 ใน 12 เดือน (ตอนนี้ '+pt+')',ndtUT:' หรือ UT ≥4 ใน 12 เดือน (ตอนนี้ '+ut+')',ndtMT:' หรือ MT ≥4 ใน 12 เดือน (ตอนนี้ '+mt+')',bsi:' หรือ BSI ≥4 ในปีนี้ (ตอนนี้ '+bsi+')'};
+      _sr.innerHTML='<div class="pr-h">ผลตาม Position'+(pr.length>1?' · ต้องผ่านทุกตำแหน่ง':'')+'</div>'+pr.map(x=>'<div class="pr-i '+(x.pass?'ok':'no')+'"><b>'+(x.pass?'✓':'✗')+' '+esc(x.p)+'</b><span>'+(x.pass?how[x.by]:'ต้องครบ ≥100 Working Days หรือ ≥180 Tasks'+need[x.k])+'</span></div>').join('');}}
   function hcard(v,lbl,pass,showB){
     const cl=showB?(pass?'hcp':'hcf'):'hcn';
     const bg=showB?`<span class="hb">${pass?'PASS':'FAIL'}</span>`:'';
@@ -3392,7 +3479,7 @@ const ALERT_SECRET   = '';   // ← ตั้งรหัสลับ ให้�
 function alertStatusOf(u){
   const to=new Date();to.setHours(23,59,59,999);
   const from=new Date(to);from.setMonth(from.getMonth()-24);from.setHours(0,0,0,0);
-  return compCore(u.rowsArr,u.trainingArr,from,to).pass1 ? 'pass' : 'fail';
+  return compCore(u.rowsArr,u.trainingArr,from,to,u.position).pass1 ? 'pass' : 'fail';
 }
 // เทียบกับสถานะล่าสุดที่เก็บไว้ ถ้าใครเปลี่ยนผ่าน→ไม่ผ่าน จึงส่งเมล แล้วอัปเดตสถานะ (กันเตือนซ้ำ)
 async function checkStatusAlerts(users){
@@ -3469,7 +3556,14 @@ function onAdminTo(){
     if(toD&&(!curFrom||curFrom>toD)){const f=new Date(toD);f.setMonth(f.getMonth()-24);fromEl.value=dToIso(f);}}
   applyAdminPeriod();
 }
+function updAdmChip(){
+  const c=document.getElementById('admin-pchip');if(!c)return;
+  const custom=gv('admin-pmode')==='custom';const r=custom?getAdminRange():adminCompRange();
+  if(!r){c.style.display='none';return;}
+  c.style.display='';c.innerHTML='<b>'+(custom?'ช่วงที่เลือก':'ช่วงประเมิน')+'</b>'+fmtD(r.from)+' <i>to</i> '+fmtD(r.to);
+}
 function applyAdminPeriod(){
+  setTimeout(updAdmChip,0);
   adminPeriod.from=gv('admin-from');adminPeriod.to=gv('admin-to');
   const note=document.getElementById('admin-period-note');const r=getAdminRange();
   if(note)note.textContent=r?('กรองช่วง '+fmtD(r.from)+' — '+fmtD(r.to)+' · ใช้ override ตอนเปิด Summary พนักงานด้วย'):(adminPeriod.mode==='custom'?'เลือก From หรือ To อย่างใดอย่างหนึ่ง อีกช่องจะเติม ±24 เดือนอัตโนมัติ (แก้เองได้)':('ช่วงประเมิน 24 เดือนล่าสุด '+fmtD(adminCompRange().from)+' — '+fmtD(adminCompRange().to)));
@@ -3484,6 +3578,7 @@ function checkAdmin(){
   document.querySelectorAll('.adm-only').forEach(el=>{el.style.display=ok?'inline-block':'none';});
 }
 async function loadAllUsers(){
+  updAdmChip();
   if(!fbDb||!currentUser)return;
   if(!isAdmin()){alert('ไม่มีสิทธิ์ Admin');return;}
   const tbody=document.getElementById('admin-tbody');
@@ -3536,12 +3631,12 @@ function adminCompRange(){
 }
 function adminUserComp(u){
   const r=adminCompRange();
-  return compCore(u.rowsArr,u.trainingArr,r.from,r.to);
+  return compCore(u.rowsArr,u.trainingArr,r.from,r.to,u.position);
 }
 function populatePosFilter(data){
   const sel=document.getElementById('admin-pos');if(!sel)return;
   const cur=sel.value;
-  const ps=[...new Set(data.map(u=>u.position||'-'))].sort();
+  const ps=[...new Set(data.flatMap(u=>posList(u.position)))].sort();
   sel.innerHTML='<option value="">ทุก Position</option>'+ps.map(p=>'<option'+(p===cur?' selected':'')+'>'+esc(p)+'</option>').join('');
 }
 // ── หน้าต่างรายงานกลาง (ใช้ร่วมกันทั้งกลุ่มเสี่ยงและตรวจคุณภาพ) ──
@@ -4471,7 +4566,7 @@ function openNear(pct){
   _nearAll=nearList();
   const btn=n=>'<button class="btn" onclick="openNear('+n+')" style="font-size:12px;padding:5px 12px;background:'
     +(_nearPct===n?'#1a3a6b;color:#fff':'#e8e8e8;color:#444')+'">'+(n===0?'ทั้งหมด':'≥ '+n+'%')+'</button>';
-  const poss=Array.from(new Set(_nearAll.map(r=>r.u.position||'-'))).sort();
+  const poss=Array.from(new Set(_nearAll.flatMap(r=>posList(r.u.position)))).sort();
   let h='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">'
     +'<span style="font-size:12px;color:#666">ความใกล้เกณฑ์:</span>'+btn(0)+btn(50)+btn(70)+btn(85)+'</div>'
     +'<div style="background:#f4f7fc;border:1px solid #d4e0f0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#33507a;line-height:1.7">'
@@ -4504,7 +4599,7 @@ function _nearRender(){
   _nearPos=(document.getElementById('nr-pos')||{}).value||'';
   _nearView=_nearAll.filter(r=>{
     if(r.ratio<_nearPct)return false;
-    if(_nearPos&&(r.u.position||'-')!==_nearPos)return false;
+    if(_nearPos&&!posHas(r.u.position,_nearPos))return false;
     if(_nearQ&&!((r.u.name||'').toLowerCase().includes(_nearQ)||(r.u.staffId||'').toLowerCase().includes(_nearQ)))return false;
     return true;
   });
@@ -4567,7 +4662,7 @@ function openRoutine(pct){
   _rtAll=routineList(_routinePct);
   const btn=n=>'<button class="btn" onclick="openRoutine('+n+')" style="font-size:12px;padding:5px 12px;background:'
     +(_routinePct===n?'#1a3a6b;color:#fff':'#e8e8e8;color:#444')+'">'+n+'%</button>';
-  const poss=Array.from(new Set(_rtAll.map(r=>r.u.position||'-'))).sort();
+  const poss=Array.from(new Set(_rtAll.flatMap(r=>posList(r.u.position)))).sort();
   let h='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">'
     +'<span style="font-size:12px;color:#666">เกณฑ์สัดส่วน:</span>'+btn(60)+btn(70)+btn(80)+btn(90)+'</div>'
     +'<div style="background:#fff8ec;border:1px solid #e8cfa0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#7a5a1a;line-height:1.7">'
@@ -4600,7 +4695,7 @@ function _rtRender(){
   _rtQ=((document.getElementById('rt-q')||{}).value||'').toLowerCase().trim();
   _rtPos=(document.getElementById('rt-pos')||{}).value||'';
   _rtView=_rtAll.filter(r=>{
-    if(_rtPos&&(r.u.position||'-')!==_rtPos)return false;
+    if(_rtPos&&!posHas(r.u.position,_rtPos))return false;
     if(_rtQ&&!((r.u.name||'').toLowerCase().includes(_rtQ)||(r.u.staffId||'').toLowerCase().includes(_rtQ)))return false;
     return true;
   });
@@ -4713,9 +4808,9 @@ function riskList(days){
   const now=riskRange(0),fut=riskRange(days||30);
   const out=[];
   (allUsersData||[]).forEach(u=>{
-    const cur=compCore(u.rowsArr,u.trainingArr,now.from,now.to);
+    const cur=compCore(u.rowsArr,u.trainingArr,now.from,now.to,u.position);
     if(!cur.pass1)return;                       // ไม่ผ่านอยู่แล้ว = อยู่ในรายการไม่ผ่าน ไม่นับเป็น "เสี่ยง"
-    const pj=compCore(u.rowsArr,u.trainingArr,fut.from,fut.to);
+    const pj=compCore(u.rowsArr,u.trainingArr,fut.from,fut.to,u.position);
     if(!pj.pass1)out.push({u:u,cur:cur,pj:pj});
   });
   out.sort((a,b)=>(b.pj.wd1t/100+b.pj.t1/180)-(a.pj.wd1t/100+a.pj.t1/180));
@@ -4765,7 +4860,7 @@ function monthlyReport(){
 
   // แยกตาม Position
   const byPos={};
-  data.forEach(u=>{const p=u.position||'-';byPos[p]=byPos[p]||{n:0,p:0};byPos[p].n++;if(adminUserPass(u))byPos[p].p++;});
+  data.forEach(u=>{const ok=adminUserPass(u);posList(u.position).forEach(p=>{byPos[p]=byPos[p]||{n:0,p:0};byPos[p].n++;if(ok)byPos[p].p++;});});
   const posRows=Object.keys(byPos).sort().map(p=>{
     const o=byPos[p],r=o.n?Math.round(o.p/o.n*1000)/10:0;
     return '<tr><td>'+esc(p)+'</td><td class="c">'+o.n+'</td><td class="c" style="color:#1a6b2e">'+o.p+'</td>'
@@ -4816,7 +4911,7 @@ function monthlyReport(){
     +'<h2>4. ผู้ไม่อัปเดตข้อมูลเกิน 30 วัน — '+idle.length+' คน</h2>'
     +'<h2>5. คุณภาพข้อมูล — '+dq.length.toLocaleString('th-TH')+' จุด</h2>'
     +(dqRows?'<table><thead><tr><th style="text-align:left">ประเภท</th><th>จำนวน</th></tr></thead><tbody>'+dqRows+'</tbody></table>':'<p class="sub">ไม่พบปัญหา</p>')
-    +'<p class="sub" style="margin-top:14px">เกณฑ์ TCAR AIR Part 145.A.35: ผ่านเมื่อครบ ≥100 Working Days หรือ ≥180 Tasks อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน</p>'
+    +'<p class="sub" style="margin-top:14px">เกณฑ์ TCAR AIR Part 145.A.35: ผ่านเมื่อครบ ≥100 Working Days หรือ ≥180 Tasks อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน · Specialized Service ผ่านได้อีกทาง: Structure ≥1 ใน 12 เดือน / NDT แต่ละ method ที่เลือก ≥4 ใน 12 เดือน / Borescope BSI ≥4 ในปีนี้ · เลือกหลาย Position ต้องผ่านทุกตำแหน่ง</p>'
     +'<p class="sub">ลงนามผู้จัดทำ ____________________  ผู้ตรวจสอบ ____________________  วันที่ ____________</p>'
     +'</body></html>';
   const w=window.open('','_blank');
@@ -4842,7 +4937,7 @@ function renderAdminTable(data){
     +(sub?'<div style="font-size:9px;color:#888;margin-top:2px">'+sub+'</div>':'');
   tbody.innerHTML=data.map((u,i)=>{
     const c=adminUserComp(u);
-    // เกณฑ์เดียวกันทุก position: TCAR AIR Part 145.A.35 → ≥100 WD หรือ ≥180 Tasks
+    // ผ่าน = ผ่านครบทุก Position ที่เลือก (ดู compCore → posRes)
     const cellWD=nb(c.wd1t,100)+(c.ex>0?' <small style="color:#888">(+'+c.ex+'trn)</small>':'');
     const cellTasks=nb(c.t1,180);
     const badge=mkBadge(c.pass1,'');
@@ -4851,7 +4946,7 @@ function renderAdminTable(data){
       +'<td style="padding:9px 6px;text-align:center"><input type="checkbox" class="ck-u" data-uid="'+encodeURIComponent(u.uid)+'"'+(_selUids.has(u.uid)?' checked':'')+'></td>'
       +'<td style="padding:9px 12px"><button class="uname view-user-btn" data-uid="'+encodeURIComponent(u.uid)+'" data-name="'+encodeURIComponent(u.name)+'" title="ดูข้อมูลของพนักงานคนนี้">'+esc(u.name)+'</button></td>'
       +'<td style="padding:9px 8px;text-align:center">'+esc(u.staffId)+'</td>'
-      +'<td style="padding:9px 8px;text-align:center;font-size:11px">'+esc(u.position)+'</td>'
+      +'<td style="padding:7px 8px;text-align:center"><div class="pchips">'+(c.posRes||[]).map(x=>'<span class="pchip '+(x.pass?'ok':'no')+'" title="'+esc(x.p)+(x.pass?' — ผ่าน':' — ไม่ผ่าน')+'">'+(x.pass?'✓':'✗')+' '+esc(x.p.replace(/^Specialized Service\s*-\s*/i,'SS · '))+'</span>').join('')+'</div></td>'
       +'<td style="padding:9px 8px;text-align:center;font-weight:700;color:#1A1A1A">'+(function(){var ar=getAdminRange();if(!ar)return u.rows;return rowsInAdminRange(u.rowsArr)+' <small style="color:#aaa;font-weight:400">/'+u.rows+'</small>';})()+'</td>'
       +'<td style="padding:9px 8px;text-align:center"'+tip+'>'+cellWD+'</td>'
       +'<td style="padding:9px 8px;text-align:center"'+tip+'>'+cellTasks+'</td>'
@@ -5004,7 +5099,7 @@ function filterAdminTable(){
   const st=(document.getElementById('admin-status')||{}).value||'';
   let arr=allUsersData.filter(u=>{
     if(q&&!(u.name.toLowerCase().includes(q)||u.staffId.toLowerCase().includes(q)))return false;
-    if(pos&&(u.position||'-')!==pos)return false;
+    if(pos&&!posHas(u.position,pos))return false;
     if(st){const p=adminUserPass(u);if(st==='pass'&&!p)return false;if(st==='fail'&&p)return false;}
     return true;
   });
