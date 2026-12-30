@@ -1161,6 +1161,20 @@ html body #ts.print-active .ts-top::after{content:""!important;display:block!imp
 html body #ts.print-active .ts-top>*{position:relative;z-index:1}
 html body #ts.print-active .ts-actions{background:transparent!important;padding:0!important}
 }
+
+/* ══ v5.11: หน้าล็อกอินแบบ 3 — รูปกับเนื้อหาจับคู่กันตรงกลางจอ ══ */
+@media screen and (min-width:901px){
+#login-screen{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:1fr auto auto auto auto 1fr!important;background:#fff!important;padding:0 max(40px,calc((100vw - 1560px)/2))!important;column-gap:64px}
+#login-screen .lg-photo{grid-column:1!important;grid-row:2/6!important;margin:0!important;border-radius:28px!important;min-height:min(720px,82vh);align-self:stretch}
+#login-screen .lg-logo,#login-screen .lg-hero,#login-screen .login-card,#login-screen .login-credit,#login-screen .login-version{grid-column:2!important;margin-left:0!important;margin-right:0!important}
+#login-screen .lg-logo{grid-row:2!important;margin:0 0 22px!important;height:44px;align-self:start}
+#login-screen .lg-hero{grid-row:3!important;margin:0 0 22px!important;align-self:start!important;max-width:540px!important}
+#login-screen .login-card{grid-row:4!important;margin:0!important;max-width:540px!important;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 36px -18px rgba(16,24,40,.16)!important;border:1px solid #ECEEF2!important}
+#login-screen .login-credit{grid-row:5!important;margin:16px 0 0!important}
+#login-screen .login-version{grid-row:6!important;margin:2px 0 0!important;align-self:start}
+}
+
+@media (max-width:900px){#login-screen{grid-template-columns:minmax(0,1fr)!important}#login-screen .login-card{max-width:none!important;width:auto!important;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -1905,7 +1919,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.10.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.11.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
