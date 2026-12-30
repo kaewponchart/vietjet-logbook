@@ -987,7 +987,9 @@ html body .tc.print-active,html body #tl.print-active,html body #tt.print-active
 html body .tc.print-active ~ #tl.print-active,html body .tc.print-active ~ #tt.print-active{page-break-before:always!important;break-before:page!important}
 
 /* ── Summary (หน้าเดียว) ── */
-html body #ts.print-active{zoom:var(--sum-zoom,0.74)!important}
+html body #ts.print-active{zoom:var(--sum-zoom,0.70)!important}
+html body #ts.print-active:has(.st-rule.pr:not([style*="none"])){zoom:var(--sum-zoom,0.67)!important}
+html body #ts.print-active .ts-ident{max-width:58%!important;flex-wrap:wrap!important}
 html body #ts.print-active *{color:#1A1A1A!important}
 html body #ts.print-active .ts-top{border-bottom:1px solid #E6E9F0!important;padding:0 0 8px!important;margin-bottom:10px!important}
 html body #ts.print-active .ts-ident>b:first-child{font-family:"Space Grotesk",Inter,"IBM Plex Sans Thai",sans-serif!important;font-size:22px!important;font-weight:700!important}
@@ -1220,7 +1222,7 @@ html body #ts.print-active .ts-actions{background:transparent!important;padding:
 .pr-i{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 10px;border-radius:8px;margin-top:4px}
 .pr-i.ok{background:#DCFCE7;color:#15803D}.pr-i.no{background:#FEE2E2;color:#B91C1C}
 .pr-i b{font-weight:700}.pr-i span{font-size:12.5px;opacity:.9}
-@media print{.pr-i{padding:2px 8px!important;margin-top:2px!important;font-size:9px!important}.pr-i span{font-size:8.5px!important}.pr-h{font-size:8px!important;margin-bottom:2px!important}.pchip{font-size:8px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{html body #ts.print-active .st-rule.pr{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 10px!important}html body #ts.print-active .pr-h{margin:0 4px 0 0!important;font-size:9px!important}html body #ts.print-active .pr-i{display:inline-flex!important;padding:2px 8px!important;margin:0!important;border-radius:999px!important;font-size:10px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}html body #ts.print-active .pr-i.ok{background:#DCFCE7!important}html body #ts.print-active .pr-i.no{background:#FEE2E2!important}html body #ts.print-active .pr-i.ok b{color:#15803D!important}html body #ts.print-active .pr-i.no b{color:#B91C1C!important}html body #ts.print-active .pr-i span{display:none!important}.pchip{font-size:8px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1963,7 +1965,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.16.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.16.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
