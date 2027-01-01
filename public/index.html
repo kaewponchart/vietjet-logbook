@@ -1550,6 +1550,99 @@ html body .tabs .tab.active::after{content:'';position:absolute;left:14px;right:
 html body .tabs .tab:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:8px}
 html body .tabs .tab{isolation:isolate}
 }
+/* ══ v5.20: Admin ── แถบควบคุมแถวเดียว, ป้ายนับกรองได้, ตารางกระชับ ══ */
+@media screen{
+html body #ta .admin-head{margin-bottom:12px!important;display:block!important}
+html body #ta .admin-head h2{font-size:20px!important;line-height:1.3!important}
+html body #ta .admin-head h2 small{font-size:13px!important}
+/* แถบควบคุม */
+html body #ta .adm-bar{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;padding:10px 12px!important}
+html body #ta .adm-bar>input,html body #ta .adm-bar>select,html body #ta .adm-bar .adm-pchip{height:36px!important;min-height:36px!important;font-size:13px!important}
+html body #ta .adm-bar>#admin-search{flex:1 1 220px;min-width:180px}
+html body #ta .adm-bar .adm-pchip{border-radius:8px!important;padding:0 12px!important}
+.adm-bar-end{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
+html body #ta .admin-btns{position:relative;width:auto!important}
+html body #ta #tools-btn{height:36px!important;min-height:36px!important;padding:0 14px!important;border-radius:8px!important;font-size:13px!important;font-weight:500!important;background:#fff!important;color:#1A1D24!important;border:1px solid #DCE1EA!important;box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.06)!important}
+html body #ta #tools-status{display:none!important}
+/* เกณฑ์แบบป๊อปอัป */
+.crit-pop{position:relative;margin:0!important;border:0!important;background:none!important;padding:0!important}
+.crit-pop>summary{list-style:none;cursor:pointer;height:36px;display:inline-flex!important;align-items:center;gap:6px;padding:0 12px!important;border:1px solid #DCE1EA;border-radius:8px;background:#fff;font:500 13px/1 Inter,"IBM Plex Sans Thai",sans-serif!important;color:#334155!important;box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.06)}
+.crit-pop>summary::-webkit-details-marker{display:none}
+.crit-pop>summary::after{display:none!important;content:none!important}
+.crit-pop[open]>summary{border-color:#E4002B;color:#C8001F!important}
+.crit-pop .crit-body{position:absolute;right:0;top:calc(100% + 6px);z-index:400;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid #E6E9F0!important;border-radius:12px;box-shadow:0 12px 28px rgba(16,24,40,.16);padding:14px 16px!important;font-size:13px!important;line-height:1.7!important;color:#334155}
+.crit-pop .cb-h{display:block;font:600 14px/1.4 "Space Grotesk",Inter,"IBM Plex Sans Thai",sans-serif;color:#1A1D24;margin-bottom:4px}
+/* เมนูเครื่องมือ 2 คอลัมน์ */
+.tmenu2{position:absolute;right:0;top:calc(100% + 6px);z-index:500;background:#fff;border:1px solid #E6E9F0;border-radius:12px;box-shadow:0 16px 36px rgba(16,24,40,.18);width:520px;max-width:calc(100vw - 24px);grid-template-columns:1fr 1fr;gap:0 4px;padding:8px;text-align:left}
+.tmenu2[style*="block"]{display:grid!important}
+.tmenu2 .tm-col{min-width:0}
+.tmenu2 .tmh{font:500 11px/1.4 Inter,"IBM Plex Sans Thai",sans-serif!important;color:#94A3B8!important;padding:10px 10px 4px!important;text-transform:none!important;letter-spacing:0!important;background:none!important;border:0!important}
+.tmenu2 .tmi{display:flex!important;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px!important;border:0!important;border-radius:8px;background:none!important;font:400 13px/1.2 Inter,"IBM Plex Sans Thai",sans-serif!important;color:#1A1D24!important;text-align:left;cursor:pointer}
+.tmenu2 .tmi svg{flex:none;color:#5F6A7A}
+.tmenu2 .tmi>span:nth-of-type(1){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmenu2 .tmi:hover{background:#F6F7FB!important}
+.tmenu2 .tm-danger{grid-column:1/-1;border-top:1px solid #EEF1F5;margin-top:6px;padding-top:2px}
+.tmenu2 .tm-drow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tmenu2 .tmi.dz{color:#B91C1C!important}.tmenu2 .tmi.dz svg{color:#DC2626}
+.tmenu2 .tmi.dz:hover{background:#FEF2F2!important}
+/* ป้ายนับสถานะ */
+.adm-counts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}
+.ac-grp{display:flex;gap:6px;flex-wrap:wrap}
+.ac{height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:8px;border:1px solid #DCE1EA;background:#fff;color:#334155;font:500 13px/1 Inter,"IBM Plex Sans Thai",sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.06);transition:background-color .15s,border-color .15s}
+.ac b{font:700 14px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:#1A1D24}
+.ac i{font-style:normal;font-size:12px;color:#5F6A7A}
+.ac.ok b{color:#15803D}.ac.no b{color:#B91C1C}.ac.warn b{color:#C2410C}.ac.mute b{color:#475569}
+.ac:hover{border-color:#C4CBD7}
+.ac.on{border-color:#1A1D24;background:#1A1D24;color:#fff}.ac.on b,.ac.on i{color:#fff}
+.ac.ok.on{background:#15803D;border-color:#15803D}.ac.no.on{background:#B91C1C;border-color:#B91C1C}.ac.warn.on{background:#C2410C;border-color:#C2410C}.ac.mute.on{background:#475569;border-color:#475569}
+.ac.zero:not(.on){box-shadow:none;background:transparent;border-color:transparent;color:#5F6A7A}.ac.zero:not(.on) b{color:#94A3B8;font-weight:600}
+.ac:focus-visible{outline:2px solid #1A1D24;outline-offset:2px}
+.ac-meta{margin-left:auto;font-size:12px;color:#5F6A7A;white-space:nowrap}
+.ac-meta b{color:#334155;font-weight:600;font-variant-numeric:tabular-nums}
+.ac-load{font-size:13px;color:#5F6A7A;margin-right:4px}
+.ac-sk{display:inline-block;width:110px;height:36px;border-radius:8px}
+html body #ta #admin-filter-count{display:none!important}
+/* ตาราง */
+html body #ta table.admin-tbl tbody td{padding-top:10px!important;padding-bottom:10px!important;vertical-align:middle}
+html body #ta table.admin-tbl td:nth-child(2) .uname{font-size:14px!important;font-weight:600!important}
+html body #ta table.admin-tbl td:nth-child(3),html body #ta table.admin-tbl th:nth-child(3){text-align:left!important;font-variant-numeric:tabular-nums;color:#334155}
+html body #ta table.admin-tbl td:nth-child(5),html body #ta table.admin-tbl td:nth-child(6),html body #ta table.admin-tbl td:nth-child(7),
+html body #ta table.admin-tbl th:nth-child(5),html body #ta table.admin-tbl th:nth-child(6),html body #ta table.admin-tbl th:nth-child(7){text-align:right!important;font-variant-numeric:tabular-nums}
+html body #ta table.admin-tbl td:nth-child(5){font-weight:500!important;color:#334155!important}
+html body #ta table.admin-tbl .nv{font-weight:600;color:#1A1D24}
+html body #ta table.admin-tbl .nr{color:#94A3B8;font-size:12px}
+html body #ta table.admin-tbl .nok{font-style:normal;color:#16A34A;font-size:12px;font-weight:700;margin-left:4px;display:inline-block;width:10px}
+html body #ta table.admin-tbl td:nth-child(6):not(:has(.nok)) small:last-of-type,html body #ta table.admin-tbl td:nth-child(7):not(:has(.nok))>.nr{margin-right:14px}
+html body #ta table.admin-tbl td:nth-child(9){white-space:nowrap;font-variant-numeric:tabular-nums;color:#334155!important;font-size:13px!important}
+html body #ta table.admin-tbl td:nth-child(9) .tm{color:#94A3B8}
+html body #ta .pchips{flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:4px!important}
+html body #ta .pchip.neu{background:#fff;color:#334155;border-color:#DCE1EA}
+html body #ta .sort-ind:empty::after{content:'↕';opacity:.35;margin-left:2px}
+html body #ta .sort-ind:not(:empty){color:#C8001F;opacity:1}
+html body #ta table.admin-tbl thead th[onclick]:hover{color:#1A1D24}
+.adm-err{text-align:center!important;padding:28px 16px!important;color:#334155}
+.adm-err b{display:block;color:#B91C1C;font-size:14px;margin-bottom:4px}
+.adm-err span{display:block;font-size:12px;color:#5F6A7A;margin-bottom:12px}
+html body #ta .fnote{font-size:12px!important}
+}
+@media screen and (max-width:640px){
+html body #ta .adm-bar{display:grid!important;grid-template-columns:1fr 1fr!important}
+html body #ta .adm-bar-end{grid-column:1/-1;margin-left:0;justify-content:flex-end}
+.adm-counts{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px -8px;padding:0 8px 4px;scrollbar-width:none}
+.adm-counts::-webkit-scrollbar{display:none}
+.ac-grp{flex-wrap:nowrap}
+.ac{flex:none}
+.ac-meta{display:none}
+.tmenu2{grid-template-columns:1fr;width:calc(100vw - 24px);max-height:70vh;overflow:auto}
+.tmenu2 .tm-drow{grid-template-columns:1fr}
+html body #ta table.admin-tbl td:nth-child(9) .tm{display:none}
+html body #ta .pchips{justify-content:flex-start}
+}
+@media screen{html body #ta #admin-stats[hidden]{display:none!important}html body #ta .sort-ind:empty::after{color:#94A3B8}}
+@media screen and (max-width:640px){.ac-grp{flex:none}
+html body #ta table.admin-tbl td:nth-child(5),html body #ta table.admin-tbl td:nth-child(6),html body #ta table.admin-tbl td:nth-child(7),html body #ta table.admin-tbl td:nth-child(3){text-align:left!important}
+html body #ta table.admin-tbl .nok{display:none}}
+@media screen{html body #ta .crit-pop>summary{display:inline-flex!important;grid-template-columns:none!important;align-items:center!important;gap:6px!important}html body #ta .crit-pop>summary::after{display:none!important;content:none!important}}
 </style>
 </head>
 <body>
@@ -2181,32 +2274,7 @@ html body .tabs .tab{isolation:isolate}
 <div id="ta" class="tc">
   <div class="admin-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
     <h2 style="color:#1a3a6b;font-size:16px">Admin Dashboard<small>ข้อมูลพนักงานทั้งหมด</small></h2>
-    <div class="admin-btns" style="position:relative">
-      <button class="btn" id="tools-btn" onclick="toggleTools(event)" style="background:#3d4b63;color:#fff;padding:7px 13px">
-        <span>เครื่องมือ</span><span id="tools-status"></span><span style="opacity:.7;margin-left:4px">▾</span></button>
-      <div id="tools-menu" style="display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:500;background:#fff;border:1px solid #dcdcdc;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);min-width:262px;overflow:hidden;text-align:left">
-        <div class="tmh">ตรวจสอบสถานะ</div>
-        <button class="tmi" onclick="_tool(openRisk)"><span>เสี่ยงหลุดใน 30 วัน</span><span id="mi-risk"></span></button>
-        <button class="tmi" onclick="_tool(function(){openIdle(30)})"><span>ไม่เคลื่อนไหว 30 วัน</span><span id="mi-idle"></span></button>
-        <button class="tmi" onclick="_tool(openDQ)"><span>ข้อมูลไม่สมบูรณ์</span><span id="mi-dq"></span></button>
-        <button class="tmi" onclick="_tool(function(){openRoutine(70)})"><span>งานตรวจประจำเกิน 70%</span><span id="mi-rt"></span></button>
-        <button class="tmi" onclick="_tool(function(){openNear(70)})"><span>ใกล้ครบเกณฑ์ (ไม่ผ่าน)</span><span id="mi-nr"></span></button>
-        <button class="tmi" onclick="_tool(openPQ)"><span>ตรวจโปรไฟล์และบัญชี</span><span id="mi-pq"></span></button>
-        <button class="tmi" onclick="_tool(openSize)"><span>เฝ้าระวังขนาดเอกสาร</span><span id="mi-sz"></span></button>
-        <div class="tmh">ส่งออกรายงาน</div>
-        <button class="tmi" onclick="_tool(exportAdminCSV)"><span>ส่งออก Excel (CSV)</span></button>
-        <button class="tmi" onclick="_tool(exportAdminPDF)"><span>ส่งออก PDF</span></button>
-        <button class="tmi" onclick="_tool(exportRawRows)"><span>ส่งออกข้อมูลดิบทุกแถว</span></button>
-        <button class="tmi" onclick="_tool(monthlyReport)"><span>รายงานประจำเดือน</span></button>
-        <div class="tmh">จัดการข้อมูล</div>
-        <button class="tmi" onclick="_tool(loadAllUsers)"><span>โหลดข้อมูลใหม่</span></button>
-        <button class="tmi" onclick="_tool(openBackup)"><span>สำรอง / กู้คืนข้อมูล</span><span id="mi-bk"></span></button>
-        <button class="tmi" onclick="_tool(function(){toggleSelMode(true)})"><span>ลบหลายรายการ</span></button>
-        <button class="tmi" onclick="_tool(openTrash)"><span>ถังขยะ</span></button>
-        <button class="tmi" onclick="_tool(openJunkClean)"><span>ล้างข้อมูลขยะจาก Import</span></button>
-        <button class="tmi" onclick="_tool(openArchiveTool)"><span>คลังข้อมูลเก่า</span></button>
-      </div>
-    </div>
+
   </div>
   <input type="file" id="restore-file" accept=".json,application/json" style="display:none" onchange="handleRestoreFile(event)">
   <!-- แถบควบคุมรวม: ค้นหา + ตัวกรอง + ช่วงเวลา -->
@@ -2217,6 +2285,9 @@ html body .tabs .tab{isolation:isolate}
       <option value="">สถานะทั้งหมด</option>
       <option value="pass">✓ ผ่านเกณฑ์</option>
       <option value="fail">✗ ไม่ผ่านเกณฑ์</option>
+      <option value="empty">ยังไม่บันทึก</option>
+      <option value="risk">เสี่ยงหลุดใน 30 วัน</option>
+      <option value="idle">ไม่อัปเดต 30 วัน</option>
     </select>
     <i class="adm-sep"></i>
     <select id="admin-pmode" onchange="onAdminPM()" title="ช่วงเวลาที่ใช้ประเมิน">
@@ -2230,10 +2301,22 @@ html body .tabs .tab{isolation:isolate}
     </span>
     <span id="admin-pchip" class="adm-pchip" title="ช่วงเวลาที่ใช้ประเมินพนักงานทุกคนในตาราง"></span>
     <span id="admin-period-note" style="display:none">ช่วงประเมิน 24 เดือนล่าสุด</span>
+    <span class="adm-bar-end">  <details class="crit-dd crit-pop">
+    <summary title="เกณฑ์การประเมิน"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>เกณฑ์</summary>
+    <div class="crit-body"><b class="cb-h">เกณฑ์การประเมิน</b>ผ่านเมื่อครบ ≥100 Working Days หรือ ≥180 Tasks ใน 24 เดือน (TCAR AIR Part 145.A.35)<br>
+    <b>1st Type</b> = งานบน AIRBUS A320/321 (ทุกเครื่องยนต์), BOEING 737-8, Component C-Rating (C5 / C15 / C18) และ Specialized Service &nbsp;·&nbsp;
+    ผ่านเมื่อครบ <b>≥100 Working Days</b> (ชม.รวม ÷ 8 + เครดิตเทรนนิ่งสูงสุด 20%) <b>หรือ ≥180 Tasks</b> อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน - Position <b>Specialized Service</b> ผ่านได้อีกทาง: <b>Structure</b> มีงาน Structure ≥1 ใน 12 เดือน · <b>NDT (ET/PT/UT/MT)</b> method ที่เลือก ≥4 รายการใน 12 เดือน (แยกแต่ละ method) · <b>Borescope</b> BSI ≥4 ในปีปัจจุบัน - ถ้าเลือกหลาย Position ต้องผ่านทุกตำแหน่ง
+  </div>
+  </details>    <div class="admin-btns">
+      <button class="btn" id="tools-btn" onclick="toggleTools(event)" style="background:#3d4b63;color:#fff;padding:7px 13px">
+        <span>เครื่องมือ</span><span id="tools-status"></span><span style="opacity:.7;margin-left:4px">▾</span></button>
+      <div id="tools-menu" class="tmenu2" style="display:none"><div class="tm-col"><div class="tmh">ตรวจสอบสถานะ</div><button class="tmi" onclick="_tool(openRisk)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>เสี่ยงหลุดใน 30 วัน</span><span id="mi-risk"></span></button><button class="tmi" onclick="_tool(function(){openIdle(30)})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ไม่เคลื่อนไหว 30 วัน</span><span id="mi-idle"></span></button><button class="tmi" onclick="_tool(openDQ)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg><span>ข้อมูลไม่สมบูรณ์</span><span id="mi-dq"></span></button><button class="tmi" onclick="_tool(function(){openRoutine(70)})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>งานตรวจประจำเกิน 70%</span><span id="mi-rt"></span></button><button class="tmi" onclick="_tool(function(){openNear(70)})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>ใกล้ครบเกณฑ์ (ไม่ผ่าน)</span><span id="mi-nr"></span></button><button class="tmi" onclick="_tool(openPQ)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>ตรวจโปรไฟล์และบัญชี</span><span id="mi-pq"></span></button><button class="tmi" onclick="_tool(openSize)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>เฝ้าระวังขนาดเอกสาร</span><span id="mi-sz"></span></button></div><div class="tm-col"><div class="tmh">ส่งออกรายงาน</div><button class="tmi" onclick="_tool(exportAdminCSV)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg><span>ส่งออก Excel (CSV)</span></button><button class="tmi" onclick="_tool(exportAdminPDF)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 11v6M9 14l3 3 3-3"/></svg><span>ส่งออก PDF</span></button><button class="tmi" onclick="_tool(exportRawRows)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>ส่งออกข้อมูลดิบทุกแถว</span></button><button class="tmi" onclick="_tool(monthlyReport)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>รายงานประจำเดือน</span></button><div class="tmh">จัดการข้อมูล</div><button class="tmi" onclick="_tool(loadAllUsers)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span>โหลดข้อมูลใหม่</span></button><button class="tmi" onclick="_tool(openBackup)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>สำรอง / กู้คืนข้อมูล</span><span id="mi-bk"></span></button><button class="tmi" onclick="_tool(openArchiveTool)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg><span>คลังข้อมูลเก่า</span></button></div><div class="tm-danger"><div class="tmh">ลบและล้างข้อมูล</div><div class="tm-drow"><button class="tmi dz" onclick="_tool(function(){toggleSelMode(true)})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span>ลบหลายรายการ</span></button><button class="tmi dz" onclick="_tool(openTrash)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>ถังขยะ</span></button><button class="tmi dz" onclick="_tool(openJunkClean)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14"/><path d="M10 10l4 6M14 10l-4 6"/></svg><span>ล้างข้อมูลขยะจาก Import</span></button></div></div></div>
+    </div></span>
   </div>
 
   <!-- แถบสถิติแบบบรรทัดเดียว -->
-  <div id="admin-stats" class="adm-strip">
+  <div class="adm-counts" id="adm-counts" role="toolbar" aria-label="กรองตามสถานะ"></div>
+  <div id="admin-stats" class="adm-strip" hidden>
     <div class="sti"><span id="stat-total">-</span>พนักงานทั้งหมด</div>
     <div class="sti"><span id="stat-active" style="color:#2e7d32">-</span>มีข้อมูล</div>
     <div class="sti"><span id="stat-pass" style="color:#1a6b2e">-</span>ผ่านเกณฑ์</div>
@@ -2249,13 +2332,7 @@ html body .tabs .tab{isolation:isolate}
   </div>
 
   <!-- Criteria note -->
-  <details class="crit-note crit-dd" style="background:#f4f7fd;border:1px solid #d5e0f5;border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:11px;color:#445;line-height:1.7">
-    <summary><b>เกณฑ์การประเมิน</b> ผ่านเมื่อครบ ≥100 Working Days หรือ ≥180 Tasks ใน 24 เดือน (TCAR AIR Part 145.A.35)</summary>
-    <div class="crit-body">
-    <b>1st Type</b> = งานบน AIRBUS A320/321 (ทุกเครื่องยนต์), BOEING 737-8, Component C-Rating (C5 / C15 / C18) และ Specialized Service &nbsp;·&nbsp;
-    ผ่านเมื่อครบ <b>≥100 Working Days</b> (ชม.รวม ÷ 8 + เครดิตเทรนนิ่งสูงสุด 20%) <b>หรือ ≥180 Tasks</b> อย่างใดอย่างหนึ่ง ภายในช่วงประเมิน - Position <b>Specialized Service</b> ผ่านได้อีกทาง: <b>Structure</b> มีงาน Structure ≥1 ใน 12 เดือน · <b>NDT (ET/PT/UT/MT)</b> method ที่เลือก ≥4 รายการใน 12 เดือน (แยกแต่ละ method) · <b>Borescope</b> BSI ≥4 ในปีปัจจุบัน - ถ้าเลือกหลาย Position ต้องผ่านทุกตำแหน่ง
-  </div>
-  </details>
+
 
   <!-- Table -->
   <div class="tbl-scroll" style="background:#fff;border:1px solid #e0e4ee;border-radius:8px">
@@ -2279,7 +2356,7 @@ html body .tabs .tab{isolation:isolate}
       </tbody>
     </table>
   </div>
-  <p class="fnote" style="margin-top:8px">* Admin สามารถดูข้อมูลได้ แต่ไม่สามารถแก้ไขข้อมูลของพนักงานคนอื่นได้</p>
+  <p class="fnote" style="margin-top:8px">กดชื่อเพื่อดูข้อมูล · เมนู ··· › แก้ไขข้อมูล เพื่อแก้ Logbook ของพนักงาน (บันทึกแล้วจะเขียนทับข้อมูลเดิมของพนักงานคนนั้น)</p>
 </div>
 </div><!-- end page -->
 </div><!-- end main-app -->
@@ -2296,7 +2373,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.19.3';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.20.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -3927,6 +4004,7 @@ async function loadAllUsers(){
   const tbody=document.getElementById('admin-tbody');
   const _rb=document.getElementById('btn-reload');if(_rb)_rb.disabled=true;
   // แถวเทาระยิบระหว่างรอ - รู้ทันทีว่าระบบกำลังทำงาน ไม่ใช่ค้าง
+  document.body.classList.add('adm-loading');renderAdmCounts();
   const _w=[22,60,55,45,45,45,55,55,60,70];
   tbody.innerHTML=Array.from({length:8},()=>'<tr>'+_w.map(w=>
     '<td style="padding:12px 8px"><span class="sk" style="width:'+w+'%"></span></td>').join('')+'</tr>').join('');
@@ -3962,8 +4040,8 @@ async function loadAllUsers(){
     await _loadBackupState();
     renderMonBar();
     checkStatusAlerts(allUsersData);   // ตรวจสถานะหล่นผ่าน→ไม่ผ่าน แล้วแจ้งเตือน (ไม่บล็อกการแสดงตาราง)
-  }catch(e){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:20px;color:#c00000">Error: '+e.message+'</td></tr>';}
-  finally{if(_rb)_rb.disabled=false;}
+  }catch(e){tbody.innerHTML='<tr><td colspan="10" class="adm-err"><b>โหลดรายชื่อไม่สำเร็จ</b><span>'+esc(e.message||String(e))+'</span><button class="btn" onclick="loadAllUsers()">โหลดใหม่</button></td></tr>';}
+  finally{if(_rb)_rb.disabled=false;document.body.classList.remove('adm-loading');renderAdmCounts();}
 }
 // ── ช่วงเวลาที่ใช้ประเมินในหน้า Admin: custom range ถ้าตั้งไว้, ไม่งั้น 24 เดือนล่าสุด ──
 function adminCompRange(){
@@ -5270,10 +5348,32 @@ function _riskCSV(list){
   _dlCSV(lines,'Risk_30days_');
 }
 
+function _admDate(iso){  // แสดงผล: 01 Jan 27 · 19:42
+  const d=new Date(iso);if(isNaN(d))return '-';const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return '<span class="dt">'+String(d.getDate()).padStart(2,'0')+' '+M[d.getMonth()]+' '+String(d.getFullYear()).slice(-2)+'</span><span class="tm"> · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span>';
+}
+function renderAdmCounts(){  // ป้ายนับสถานะ: กดแล้วกรองตาราง (ใช้ผลคำนวณเดิม adminUserPass)
+  const box=document.getElementById('adm-counts');if(!box)return;
+  if(document.body.classList.contains('adm-loading')||!allUsersData||!allUsersData.length){
+    box.innerHTML=document.body.classList.contains('adm-loading')?'<span class="ac-load">กำลังโหลดรายชื่อ…</span>'+'<span class="sk ac-sk"></span>'.repeat(4):'';return;}
+  const q=((document.getElementById('admin-search')||{}).value||'').toLowerCase(),pos=(document.getElementById('admin-pos')||{}).value||'';
+  const base=allUsersData.filter(u=>(!q||u.name.toLowerCase().includes(q)||u.staffId.toLowerCase().includes(q))&&(!pos||posHas(u.position,pos)));
+  const pass=base.filter(adminUserPass).length,empty=base.filter(u=>!(u.rowsArr||[]).length).length;
+  const risk=window._admRisk?base.filter(u=>_admRisk.has(u.uid)).length:0,idle=window._admIdle?base.filter(u=>_admIdle.has(u.uid)).length:0;
+  const st=(document.getElementById('admin-status')||{}).value||'';
+  const b=(v,l,n,cls)=>'<button type="button" class="ac'+(cls?' '+cls:'')+(st===v?' on':'')+(n===0&&v?' zero':'')+'" onclick="setAdmStatus(\''+v+'\')" aria-pressed="'+(st===v)+'"><span>'+l+'</span><b>'+n.toLocaleString('en-US')+'</b></button>';
+  const rowsTxt=(document.getElementById('stat-rows')||{}).textContent||'-';const _l=allUsersData.filter(u=>u.savedAt&&u.savedAt!=='-').map(u=>u.savedAt).sort().pop();const lu=_l?_admDate(_l).replace(/<[^>]+>/g,''):'-';
+  const dq=window._admDQ||0;
+  box.innerHTML='<div class="ac-grp">'+b('','ทั้งหมด',base.length)+b('pass','ผ่าน',pass,'ok')+b('fail','ไม่ผ่าน',base.length-pass,'no')+b('empty','ยังไม่บันทึก',empty,'mute')
+    +'</div><div class="ac-grp">'+b('risk','เสี่ยงหลุดใน 30 วัน',risk,'warn')+b('idle','ไม่อัปเดต 30 วัน',idle,'mute')
+    +'<button type="button" class="ac lnk'+(dq?'':' zero')+'" onclick="openDQ()" title="เปิดรายงานข้อมูลไม่สมบูรณ์"><span>ข้อมูลไม่ครบ</span><b>'+dq.toLocaleString('en-US')+'</b><i>จุด ↗</i></button></div>'
+    +'<div class="ac-meta">บันทึกรวม <b>'+esc(rowsTxt)+'</b> แถว · อัปเดตล่าสุด <b>'+esc(lu.replace(/\s+/g,' '))+'</b></div>';
+}
+function setAdmStatus(v){const s=document.getElementById('admin-status');if(!s)return;s.value=(s.value===v&&v)?'':v;filterAdminTable();}
 function renderAdminTable(data){
   const tbody=document.getElementById('admin-tbody');
   if(!data.length){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:20px;color:#aaa">ไม่พบข้อมูล</td></tr>';return;}
-  const nb=(v,req)=>'<span style="font-weight:700;color:'+(v>=req?'#2e7d32':'#c00000')+'">'+v+'</span><small style="color:#aaa">/'+req+'</small>';
+  const nb=(v,req)=>'<span class="nv">'+v+'</span><small class="nr">/'+req+'</small>'+(v>=req?'<i class="nok" title="ถึงเกณฑ์">✓</i>':'');
   const mkBadge=(pass,sub)=>(pass
     ?'<span style="display:inline-block;white-space:nowrap;background:#e4f3e5;color:#2e7d32;border:1px solid #a5d6a7;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700">✓ ผ่าน</span>'
     :'<span style="display:inline-block;white-space:nowrap;background:#fdecea;color:#c00000;border:1px solid #f5b8b3;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700">✗ ไม่ผ่าน</span>')
@@ -5289,12 +5389,12 @@ function renderAdminTable(data){
       +'<td style="padding:9px 6px;text-align:center"><input type="checkbox" class="ck-u" data-uid="'+encodeURIComponent(u.uid)+'"'+(_selUids.has(u.uid)?' checked':'')+'></td>'
       +'<td style="padding:9px 12px"><button class="uname view-user-btn" data-uid="'+encodeURIComponent(u.uid)+'" data-name="'+encodeURIComponent(u.name)+'" title="ดูข้อมูลของพนักงานคนนี้">'+esc(u.name)+'</button></td>'
       +'<td style="padding:9px 8px;text-align:center">'+esc(u.staffId)+'</td>'
-      +'<td style="padding:7px 8px;text-align:center"><div class="pchips">'+(c.posRes||[]).map(x=>'<span class="pchip '+(x.pass?'ok':'no')+'" title="'+esc(x.p)+(x.pass?' - ผ่าน':' - ไม่ผ่าน')+'">'+(x.pass?'✓':'✗')+' '+esc(x.p.replace(/^Specialized Service\s*-\s*/i,'SS · '))+'</span>').join('')+'</div></td>'
+      +'<td style="padding:7px 8px;text-align:center"><div class="pchips">'+(c.posRes||[]).map((x,_,all)=>{const bad=all.length>1&&!x.pass;return '<span class="pchip '+(bad?'no':'neu')+'" title="'+esc(x.p)+(x.pass?' - ผ่าน':' - ไม่ผ่าน')+'">'+(bad?'✗ ':'')+esc(x.p.replace(/^Specialized Service\s*-\s*/i,'SS · '))+'</span>';}).join('')+'</div></td>'
       +'<td style="padding:9px 8px;text-align:center;font-weight:700;color:#1A1A1A">'+(function(){var ar=getAdminRange();if(!ar)return u.rows;return rowsInAdminRange(u.rowsArr)+' <small style="color:#aaa;font-weight:400">/'+u.rows+'</small>';})()+'</td>'
       +'<td style="padding:9px 8px;text-align:center"'+tip+'>'+cellWD+'</td>'
       +'<td style="padding:9px 8px;text-align:center"'+tip+'>'+cellTasks+'</td>'
       +'<td style="padding:9px 8px;text-align:center"'+tip+'>'+badge+'</td>'
-      +'<td style="padding:9px 8px;text-align:center;font-size:11px;color:#888">'+(u.savedAt!=='-'?(function(){var d=new Date(u.savedAt);return d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'2-digit'})+'<br><span style="font-size:10px;color:#aaa">'+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.</span>';})():'ยังไม่บันทึก')+'</td>'
+      +'<td style="padding:9px 8px;text-align:center;font-size:11px;color:#888">'+(u.savedAt!=='-'?_admDate(u.savedAt):'ยังไม่บันทึก')+'</td>'
       +'<td style="padding:9px 8px;text-align:center"><div class="umg"><details class="umenu"><summary aria-label="ตัวเลือกเพิ่มเติม" title="ตัวเลือกเพิ่มเติม">···</summary><div class="umenu-pop"><button class="edit-user-btn" data-uid="'+encodeURIComponent(u.uid)+'" data-name="'+encodeURIComponent(u.name)+'">แก้ไขข้อมูล</button><button class="del-user-btn umenu-danger" data-uid="'+encodeURIComponent(u.uid)+'" data-name="'+encodeURIComponent(u.name)+'">ลบพนักงาน</button></div></details></div></td></tr>';
   }).join('');
   tbody.querySelectorAll('.view-user-btn').forEach(btn=>{
@@ -5443,7 +5543,10 @@ function filterAdminTable(){
   let arr=allUsersData.filter(u=>{
     if(q&&!(u.name.toLowerCase().includes(q)||u.staffId.toLowerCase().includes(q)))return false;
     if(pos&&!posHas(u.position,pos))return false;
-    if(st){const p=adminUserPass(u);if(st==='pass'&&!p)return false;if(st==='fail'&&p)return false;}
+    if(st==='pass'||st==='fail'){const p=adminUserPass(u);if(st==='pass'&&!p)return false;if(st==='fail'&&p)return false;}
+    if(st==='empty'&&(u.rowsArr||[]).length)return false;
+    if(st==='risk'&&!(window._admRisk&&_admRisk.has(u.uid)))return false;
+    if(st==='idle'&&!(window._admIdle&&_admIdle.has(u.uid)))return false;
     return true;
   });
   if(_adminSort.k){
@@ -6102,6 +6205,12 @@ function place(){const tb0=document.querySelector('.tabs');if(innerWidth<1180){i
  if(!t||!tb||!h||!t.offsetWidth)return;const rg=document.createRange();const h1=t.querySelector('h1')||t;const tn=[...h1.childNodes].find(n=>n.nodeType===3&&n.textContent.trim())||h1;rg.selectNodeContents(tn);const x=rg.getBoundingClientRect().right-tb.offsetParent.getBoundingClientRect().left+28;tb.style.setProperty('left',Math.round(x)+'px','important');}
 addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
 new MutationObserver(place).observe(document.getElementById('main-app'),{attributes:true,attributeFilter:['style']});setTimeout(place,300);
+})();</script>
+<script>(function(){ /* Admin: อัปเดตป้ายนับหลังกรอง/โหลด (แสดงผลเท่านั้น) */
+if(typeof filterAdminTable==='function'){const f=filterAdminTable;window.filterAdminTable=filterAdminTable=function(){const r=f.apply(this,arguments);try{renderAdmCounts();}catch(e){}return r;};}
+if(typeof renderMonBar==='function'){const m=renderMonBar;window.renderMonBar=renderMonBar=function(){const r=m.apply(this,arguments);
+ try{if(allUsersData&&allUsersData.length){window._admRisk=new Set(riskList(30).map(x=>x.u.uid));window._admIdle=new Set(idleList(30).map(u=>u.uid));window._admDQ=dqScan().length;}renderAdmCounts();}catch(e){console.warn(e)}return r;};}
+if(typeof updateAdminStats==='function'){const a=updateAdminStats;window.updateAdminStats=updateAdminStats=function(){const r=a.apply(this,arguments);try{renderAdmCounts();}catch(e){}return r;};}
 })();</script>
 </body>
 </html>
