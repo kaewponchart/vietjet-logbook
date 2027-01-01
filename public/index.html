@@ -1537,6 +1537,19 @@ html body #ta .tbl-scroll{border-radius:16px}
 html body #ta table.admin-tbl thead tr:first-child th:first-child{border-top-left-radius:16px}
 html body #ta table.admin-tbl thead tr:first-child th:last-child{border-top-right-radius:16px}
 }
+@media screen and (min-width:1180px){html body .tabs{padding-left:20px!important}html body .tabs::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:1px;background:rgba(255,255,255,.35)}}
+/* ══ v5.19.3: แท็บบนแถบแดง ห่างจากชื่อแอป ดูเป็นปุ่มกดได้ ══ */
+@media screen and (min-width:641px){
+html body .tabs{gap:4px!important}
+html body .tabs .tab{position:relative;display:flex;align-items:center;height:56px!important;padding:0 14px!important;margin:0!important;border:0!important;background:transparent!important;color:rgba(255,255,255,.82)!important;font:500 14px/1 Inter,"IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important;box-shadow:none!important;transition:color .15s}
+html body .tabs .tab::before{content:'';position:absolute;left:4px;right:4px;top:12px;bottom:12px;border-radius:8px;background:rgba(255,255,255,0);transition:background-color .15s;z-index:-1}
+html body .tabs .tab:hover:not(.active){color:#fff!important}
+html body .tabs .tab:hover:not(.active)::before{background:rgba(255,255,255,.12)}
+html body .tabs .tab.active{color:#fff!important;font-weight:600!important}
+html body .tabs .tab.active::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fff}
+html body .tabs .tab:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:8px}
+html body .tabs .tab{isolation:isolate}
+}
 </style>
 </head>
 <body>
@@ -2283,7 +2296,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.19.2';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.19.3';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -6083,6 +6096,12 @@ const un=document.getElementById('user-name');if(un)new MutationObserver(ini).ob
 document.addEventListener('click',e=>{const b=document.getElementById('user-bar');if(b&&b.classList.contains('open')&&!b.contains(e.target))b.classList.remove('open');});
 function rng(){const f=document.getElementById('pfrom'),t=document.getElementById('pto'),l=document.querySelector('#tl .pbar>.pl');if(f&&t&&l)l.setAttribute('data-range',' '+f.textContent+' to '+t.textContent);}
 ['pfrom','pto'].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(rng).observe(e,{childList:true,characterData:true,subtree:true});});rng();
+})();</script>
+<script>(function(){ /* วางแท็บถัดจากชื่อแอป เว้น 28px (แสดงผลเท่านั้น) */
+function place(){const tb0=document.querySelector('.tabs');if(innerWidth<1180){if(tb0)tb0.style.removeProperty('left');return;}const t=document.querySelector('.hbar-title'),tb=document.querySelector('.tabs'),h=document.querySelector('.hbar');
+ if(!t||!tb||!h||!t.offsetWidth)return;const rg=document.createRange();const h1=t.querySelector('h1')||t;const tn=[...h1.childNodes].find(n=>n.nodeType===3&&n.textContent.trim())||h1;rg.selectNodeContents(tn);const x=rg.getBoundingClientRect().right-tb.offsetParent.getBoundingClientRect().left+28;tb.style.setProperty('left',Math.round(x)+'px','important');}
+addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
+new MutationObserver(place).observe(document.getElementById('main-app'),{attributes:true,attributeFilter:['style']});setTimeout(place,300);
 })();</script>
 </body>
 </html>
