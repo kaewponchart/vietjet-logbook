@@ -2394,7 +2394,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.20.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.21.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -6212,6 +6212,24 @@ if ('serviceWorker' in navigator) {
 <button id="to-top" title="กลับขึ้นบนสุด" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>/* ปิดเมนู "เพิ่มเติม" เมื่อคลิกที่อื่น */document.addEventListener("click",function(e){document.querySelectorAll("details.lbmore[open],details.umenu[open]").forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
 <script>/* โหมดเลือกหลายรายการในตารางแอดมิน (ช่องติ๊กซ่อนไว้จนกว่าจะเปิดจากเมนูเครื่องมือ) */function toggleSelMode(on){document.body.classList.toggle("sel-mode",!!on);if(!on&&typeof clearSel==="function")clearSel();}</script>
+<script>(function(){ /* v5.21: จำผลคำนวณ compCore ไว้ใช้ซ้ำ (ผลเหมือนเดิมทุกตัว ไม่แก้สูตร) */
+if(typeof compCore!=='function')return;
+const _orig=compCore;let _gen=0,_memo=new WeakMap();
+window._compCoreOrig=_orig;
+window._compMemoReset=function(){_gen++;_memo=new WeakMap();};
+window.compCore=compCore=function(rows,training,fr,to,pos){
+  if(!Array.isArray(rows)||(typeof D!=='undefined'&&D&&(rows===D.rows||training===D.training)))return _orig.apply(this,arguments);  // ข้อมูลของหน้าที่กำลังแก้ไข: คำนวณสดเสมอ
+  const k=[_gen,rows.length,Array.isArray(training)?training.length:-1,fr&&fr.getTime?fr.getTime():String(fr),to&&to.getTime?to.getTime():String(to),pos||''].join('|');
+  let m=_memo.get(rows);if(!m){m=new Map();_memo.set(rows,m);}
+  let t=m.get(training);if(!t){t=new Map();m.set(training,t);}
+  if(t.has(k))return t.get(k);
+  const r=_orig.apply(this,arguments);if(t.size>24)t.clear();t.set(k,r);return r;
+};
+['loadAllUsers','saveData','deleteUser','importData'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;
+  window[n]=function(){_compMemoReset();const r=f.apply(this,arguments);if(r&&typeof r.then==='function')return r.finally(()=>{_compMemoReset();try{filterAdminTable&&document.getElementById('ta')&&0}catch(e){}});return r;};
+  try{eval(n+'=window[n]');}catch(e){}});
+if(typeof dqScan==='function'){const d=dqScan;let c=null,cg=-1,cd=null;window.dqScan=dqScan=function(){if(cd===allUsersData&&cg===_gen&&c)return c;c=d.apply(this,arguments);cg=_gen;cd=allUsersData;return c;};}
+})();</script>
 <script>(function(){if(typeof calcSum==='function'){const _cs=calcSum;window.calcSum=calcSum=function(){const r=_cs.apply(this,arguments);try{_muteZeros();}catch(e){}return r;};}
 const vt=document.getElementById('app-version-tag'),ma=document.getElementById('main-app');if(vt&&ma)ma.appendChild(vt);})();</script>
 <script>(function(){ /* มือถือ: ตัวย่อชื่อบนปุ่มผู้ใช้ + ช่วงเวลาใน Logbook (แสดงผลเท่านั้น) */
