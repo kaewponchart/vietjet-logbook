@@ -1643,6 +1643,27 @@ html body #ta .pchips{justify-content:flex-start}
 html body #ta table.admin-tbl td:nth-child(5),html body #ta table.admin-tbl td:nth-child(6),html body #ta table.admin-tbl td:nth-child(7),html body #ta table.admin-tbl td:nth-child(3){text-align:left!important}
 html body #ta table.admin-tbl .nok{display:none}}
 @media screen{html body #ta .crit-pop>summary{display:inline-flex!important;grid-template-columns:none!important;align-items:center!important;gap:6px!important}html body #ta .crit-pop>summary::after{display:none!important;content:none!important}}
+/* ══ v5.20.1: ตาราง Admin จัดกึ่งกลางทุกคอลัมน์ ตัวเลขตรงหลัก ══ */
+@media screen{
+html body #ta table.admin-tbl th,html body #ta table.admin-tbl td{text-align:center!important}
+html body #ta table.admin-tbl th:nth-child(2),html body #ta table.admin-tbl td:nth-child(2){text-align:left!important}
+html body #ta table.admin-tbl td:nth-child(2) .uname{text-align:left}
+.nbx{display:inline-grid;grid-template-columns:4ch 4ch 14px;align-items:baseline;font-variant-numeric:tabular-nums}
+.nbx .nv{text-align:right}
+.nbx .nr{text-align:left;padding-left:1px}
+.nbx .nok{margin:0!important;width:14px!important;text-align:center}
+html body #ta table.admin-tbl .trn{display:block;font-size:11px;color:#5F6A7A;margin-top:2px;line-height:1.2}
+html body #ta table.admin-tbl td:nth-child(6):not(:has(.nok)) small:last-of-type,html body #ta table.admin-tbl td:nth-child(7):not(:has(.nok))>.nr{margin-right:0!important}
+html body #ta .pchips{justify-content:center!important}
+html body #ta table.admin-tbl th .sort-ind{display:inline-block;width:10px}
+}
+@media screen and (max-width:640px){
+html body #ta table.admin-tbl td{text-align:left!important}
+.nbx{grid-template-columns:auto auto 0}
+html body #ta table.admin-tbl .trn{display:none}
+html body #ta .pchips{justify-content:flex-start!important}
+}
+@media screen and (min-width:641px){html body #ta table.admin-tbl th:nth-child(1),html body #ta table.admin-tbl td:nth-child(1),html body #ta table.admin-tbl th:nth-child(3),html body #ta table.admin-tbl td:nth-child(3),html body #ta table.admin-tbl th:nth-child(4),html body #ta table.admin-tbl td:nth-child(4),html body #ta table.admin-tbl th:nth-child(5),html body #ta table.admin-tbl td:nth-child(5),html body #ta table.admin-tbl th:nth-child(6),html body #ta table.admin-tbl td:nth-child(6),html body #ta table.admin-tbl th:nth-child(7),html body #ta table.admin-tbl td:nth-child(7),html body #ta table.admin-tbl th:nth-child(8),html body #ta table.admin-tbl td:nth-child(8),html body #ta table.admin-tbl th:nth-child(9),html body #ta table.admin-tbl td:nth-child(9),html body #ta table.admin-tbl th:nth-child(10),html body #ta table.admin-tbl td:nth-child(10){text-align:center!important}}
 </style>
 </head>
 <body>
@@ -2373,7 +2394,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.20.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.20.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
@@ -5373,7 +5394,7 @@ function setAdmStatus(v){const s=document.getElementById('admin-status');if(!s)r
 function renderAdminTable(data){
   const tbody=document.getElementById('admin-tbody');
   if(!data.length){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:20px;color:#aaa">ไม่พบข้อมูล</td></tr>';return;}
-  const nb=(v,req)=>'<span class="nv">'+v+'</span><small class="nr">/'+req+'</small>'+(v>=req?'<i class="nok" title="ถึงเกณฑ์">✓</i>':'');
+  const nb=(v,req)=>'<span class="nbx"><span class="nv">'+v+'</span><small class="nr">/'+req+'</small><i class="nok"'+(v>=req?' title="ถึงเกณฑ์">✓':'>')+'</i></span>';
   const mkBadge=(pass,sub)=>(pass
     ?'<span style="display:inline-block;white-space:nowrap;background:#e4f3e5;color:#2e7d32;border:1px solid #a5d6a7;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700">✓ ผ่าน</span>'
     :'<span style="display:inline-block;white-space:nowrap;background:#fdecea;color:#c00000;border:1px solid #f5b8b3;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700">✗ ไม่ผ่าน</span>')
@@ -5381,7 +5402,7 @@ function renderAdminTable(data){
   tbody.innerHTML=data.map((u,i)=>{
     const c=adminUserComp(u);
     // ผ่าน = ผ่านครบทุก Position ที่เลือก (ดู compCore → posRes)
-    const cellWD=nb(c.wd1t,100)+(c.ex>0?' <small style="color:#888">(+'+c.ex+'trn)</small>':'');
+    const cellWD=nb(c.wd1t,100)+(c.ex>0?'<small class="trn">รวม Training +'+c.ex+'</small>':'');
     const cellTasks=nb(c.t1,180);
     const badge=mkBadge(c.pass1,'');
     const tip='';
