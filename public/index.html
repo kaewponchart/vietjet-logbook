@@ -1528,6 +1528,15 @@ html body #ta .admin-head{display:grid!important;grid-template-columns:minmax(0,
 html body #ta .admin-head h2{white-space:normal!important;overflow:visible!important;width:auto!important;max-width:none!important}
 html body :is(#ts,#mts) table:not(.atbl) tr>*:first-child{width:40%}
 }
+/* ══ v5.19.2: รายชื่อพนักงานยาวถึงท้ายหน้า (เลื่อนทั้งหน้า หัวตารางติดบน) ══ */
+@media screen{
+html body #ta .tbl-scroll{max-height:none!important;min-height:0!important;overflow:visible!important}
+html body #ta table.admin-tbl thead th{position:sticky!important;top:0!important;z-index:20}
+html body #ta table.admin-tbl{border-collapse:separate!important;border-spacing:0}
+html body #ta .tbl-scroll{border-radius:16px}
+html body #ta table.admin-tbl thead tr:first-child th:first-child{border-top-left-radius:16px}
+html body #ta table.admin-tbl thead tr:first-child th:last-child{border-top-right-radius:16px}
+}
 </style>
 </head>
 <body>
@@ -2274,7 +2283,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.19.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.19.2';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
