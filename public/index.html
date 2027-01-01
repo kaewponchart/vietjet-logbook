@@ -1285,9 +1285,11 @@ html body .btn-logout{background:#fff!important;color:#C8001F!important;font-siz
 html body #ta .sti>span{color:var(--ink)!important}
 html body #ta .sti:nth-child(3){background:#fff!important}
 html body #ta .sti:nth-child(3)>span{color:#15803D!important}
-html body #ta .adm-strip{grid-template-columns:1fr 1fr 1.5fr 1fr 1fr!important}
-html body #ta .sti.lu{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:6px;color:var(--ink2)!important;font-size:14px!important}
-html body #ta .sti.lu>span{font-size:22px!important;color:var(--ink)!important}
+html body #ta .adm-strip{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body #ta .adm-strip>#admin-filter-count{grid-column:1/-1}
+html body #ta .sti.lu{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important;font-size:12px!important}
+html body #ta .sti.lu>span{font-size:26px!important;line-height:1.3!important;color:var(--ink)!important;white-space:nowrap}
+html body #ta .sti.lu>span small{font-size:13px!important}
 html body #ta h2 small{display:block;font:500 14px/1.4 Inter,"IBM Plex Sans Thai",sans-serif;color:var(--ink3);margin-top:2px}
 .crit-dd{padding:0!important}
 .crit-dd>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
@@ -1450,7 +1452,9 @@ html body #ta .adm-bar>#admin-pmode,html body #ta .adm-bar>#admin-pchip,html bod
 html body #ta .adm-bar select,html body #ta .adm-bar input{min-width:0!important;width:100%!important;box-sizing:border-box}
 html body #ta .adm-strip{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible!important;gap:8px!important}
 html body #ta .sti{min-width:0!important;min-height:80px!important;padding:12px 14px!important}
-html body #ta .sti:nth-child(3){grid-column:1/-1;order:-1}
+html body #ta .sti:nth-child(3){grid-column:auto;order:0}
+html body #ta .sti.lu{grid-column:1/-1}
+html body #ta .sti.lu>span{font-size:20px!important}
 html body #ta .sti>span{font-size:28px!important}
 html body #ta .crit-dd>summary{display:grid!important;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
 html body #ta .crit-dd>summary b{grid-column:1;grid-row:1}
@@ -2270,7 +2274,7 @@ const FB_CONFIG = {
 };
 
 // ══ APP VERSION & AUTO-UPDATE CHECK ═══════════════════════════════════════
-const APP_VERSION = '5.19.0';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
+const APP_VERSION = '5.19.1';   // ← bump ทุกครั้งที่ deploy เวอร์ชันใหม่
 let _newVerFound = '';
 function initVersionUI(){
   const lv=document.getElementById('login-version');
